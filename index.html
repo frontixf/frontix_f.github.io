@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0a">
+
+<title>Frontix — IT Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+
+<style>
+:root {
+  --black: #0a0a0a;
+  --deep: #111111;
+  --card: #161616;
+  --border: #222222;
+  --yellow: #FFD600;
+  --yellow-dark: #E6C000;
+  --yellow-glow: rgba(255,214,0,0.15);
+  --text: #f0f0f0;
+  --muted: #888;
+  --white: #ffffff;
+  --font-display: 'Syne', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:var(--font-body);
+  overflow-x:hidden;
+}
+
+/* ===== SPLASH SCREEN ===== */
+#splash{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--black);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:20px;
+  transition:opacity 0.8s ease, visibility 0.8s ease;
+}
+#splash.hide{opacity:0;visibility:hidden;}
+
+.splash-logo{
+  display:flex;align-items:center;gap:14px;
+  animation:splashIn 0.8s cubic-bezier(.16,1,.3,1) forwards;
+  opacity:0;transform:translateY(30px);
+}
+.splash-logo-icon{
+  width:64px;height:64px;
+  background:var(--yellow);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:700;font-size:22px;color:var(--black);
+  flex-shrink:0;
+}
+.splash-logo-text{
+  font-family:var(--font-display);font-size:48px;font-weight:800;
+  letter-spacing:-2px;color:var(--white);
+}
+.splash-logo-text span{color:var(--yellow);}
+.splash-tagline{
+  font-family:var(--font-mono);font-size:13px;color:var(--muted);
+  letter-spacing:3px;text-transform:uppercase;
+  animation:splashIn 0.8s 0.2s cubic-bezier(.16,1,.3,1) forwards;
+  opacity:0;transform:translateY(20px);
+}
+.splash-bar{
+  width:200px;height:2px;background:var(--border);
+  overflow:hidden;border-radius:2px;
+  animation:splashIn 0.6s 0.4s ease forwards;
+  opacity:0;
+}
+.splash-bar-fill{
+  height:100%;background:var(--yellow);
+  animation:loadBar 1.5s 0.6s ease forwards;
+  width:0%;
+}
+
+@keyframes splashIn{to{opacity:1;transform:translateY(0);}}
+@keyframes loadBar{to{width:100%;}}
+
+/* ===== NAVBAR ===== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(10,10,10,0.92);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 40px;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.3s;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;cursor:pointer;
+}
+.nav-logo-hex{
+  width:36px;height:36px;
+  background:var(--yellow);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:700;font-size:12px;color:var(--black);
+}
+.nav-logo-name{
+  font-family:var(--font-display);font-size:22px;font-weight:800;
+  color:var(--white);letter-spacing:-0.5px;
+}
+.nav-logo-name span{color:var(--yellow);}
+
+.nav-links{
+  display:flex;align-items:center;gap:4px;
+  list-style:none;
+}
+.nav-links a{
+  padding:8px 16px;
+  font-family:var(--font-mono);font-size:12px;letter-spacing:1px;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;
+  border-radius:4px;transition:all 0.2s;cursor:pointer;
+  border:1px solid transparent;
+}
+.nav-links a:hover, .nav-links a.active{
+  color:var(--yellow);border-color:var(--yellow);
+  background:var(--yellow-glow);
+}
+
+.nav-lang{display:flex;gap:4px;}
+.lang-btn{
+  padding:6px 10px;
+  font-family:var(--font-mono);font-size:11px;
+  background:transparent;border:1px solid var(--border);
+  color:var(--muted);cursor:pointer;border-radius:3px;
+  transition:all 0.2s;letter-spacing:1px;
+}
+.lang-btn:hover,.lang-btn.active{
+  background:var(--yellow);color:var(--black);border-color:var(--yellow);font-weight:700;
+}
+
+.nav-right{display:flex;align-items:center;gap:16px;}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;background:var(--yellow);
+  transition:all 0.3s;border-radius:2px;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* ===== MOBILE NAV ===== */
+.mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;z-index:999;
+  background:var(--deep);border-bottom:1px solid var(--border);
+  padding:20px;flex-direction:column;gap:8px;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  padding:12px 16px;font-family:var(--font-mono);font-size:13px;
+  color:var(--muted);text-decoration:none;text-transform:uppercase;letter-spacing:1px;
+  border:1px solid transparent;border-radius:4px;cursor:pointer;transition:all 0.2s;
+}
+.mobile-menu a:hover,.mobile-menu a.active{
+  color:var(--yellow);border-color:var(--border);background:var(--card);
+}
+.mobile-lang{display:flex;gap:8px;padding:12px 16px;}
+
+/* ===== PAGES ===== */
+.page{display:none;padding-top:70px;min-height:100vh;}
+.page.active{display:block;}
+
+/* ===== HOME PAGE ===== */
+.hero{
+  min-height:calc(100vh - 70px);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:80px 40px;
+  position:relative;overflow:hidden;
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,214,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,214,0,0.04) 1px, transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero-glow{
+  position:absolute;top:-100px;left:-100px;
+  width:600px;height:600px;
+  background:radial-gradient(circle, rgba(255,214,0,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--yellow);background:var(--yellow-glow);
+  padding:6px 14px;border-radius:100px;
+  font-family:var(--font-mono);font-size:11px;color:var(--yellow);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:32px;width:fit-content;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(48px,8vw,110px);
+  font-weight:800;line-height:0.95;
+  letter-spacing:-4px;
+  max-width:900px;
+  margin-bottom:32px;
+}
+.hero-title .yellow{color:var(--yellow);}
+.hero-title .outline{
+  -webkit-text-stroke:2px var(--yellow);color:transparent;
+}
+
+.hero-desc{
+  font-size:17px;color:var(--muted);line-height:1.7;
+  max-width:560px;margin-bottom:48px;
+}
+
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{
+  padding:14px 32px;background:var(--yellow);color:var(--black);
+  font-family:var(--font-mono);font-size:13px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;border:none;border-radius:4px;
+  cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block;
+}
+.btn-primary:hover{background:var(--white);transform:translateY(-2px);}
+.btn-outline{
+  padding:14px 32px;background:transparent;color:var(--yellow);
+  font-family:var(--font-mono);font-size:13px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  border:1px solid var(--yellow);border-radius:4px;
+  cursor:pointer;transition:all 0.2s;text-decoration:none;display:inline-block;
+}
+.btn-outline:hover{background:var(--yellow-glow);transform:translateY(-2px);}
+
+.hero-stats{
+  display:flex;gap:60px;margin-top:80px;
+  padding-top:40px;border-top:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.stat-num{
+  font-family:var(--font-display);font-size:42px;font-weight:800;
+  color:var(--yellow);letter-spacing:-2px;
+}
+.stat-label{font-size:13px;color:var(--muted);margin-top:4px;font-family:var(--font-mono);}
+
+/* SCROLL TICKER */
+.ticker{
+  background:var(--yellow);padding:12px 0;overflow:hidden;
+  border-top:none;border-bottom:none;
+}
+.ticker-track{
+  display:flex;gap:0;white-space:nowrap;
+  animation:tickerMove 25s linear infinite;
+}
+.ticker-item{
+  font-family:var(--font-mono);font-size:12px;font-weight:700;
+  color:var(--black);letter-spacing:2px;text-transform:uppercase;
+  padding:0 30px;
+}
+.ticker-sep{color:rgba(0,0,0,0.3);}
+@keyframes tickerMove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* SERVICES */
+.section{padding:100px 40px;}
+.section-header{margin-bottom:64px;}
+.section-label{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--yellow);margin-bottom:16px;
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(32px,5vw,56px);
+  font-weight:800;letter-spacing:-2px;line-height:1.1;
+}
+.section-sub{color:var(--muted);font-size:16px;max-width:500px;margin-top:16px;line-height:1.7;}
+
+.services-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;
+  border:1px solid var(--border);
+}
+.service-card{
+  padding:40px;background:var(--card);
+  transition:background 0.3s;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.service-card:hover{background:#1a1a1a;}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--yellow);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.service-card:hover::before{transform:scaleX(1);}
+.service-num{
+  font-family:var(--font-mono);font-size:11px;color:var(--yellow);
+  letter-spacing:2px;margin-bottom:20px;opacity:0.7;
+}
+.service-icon{
+  width:48px;height:48px;margin-bottom:20px;
+  background:var(--yellow-glow);border:1px solid rgba(255,214,0,0.2);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.service-name{
+  font-family:var(--font-display);font-size:20px;font-weight:700;
+  margin-bottom:12px;letter-spacing:-0.5px;
+}
+.service-desc{font-size:14px;color:var(--muted);line-height:1.7;}
+.service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px;}
+.tag{
+  padding:4px 10px;background:var(--border);border-radius:3px;
+  font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:1px;
+}
+
+/* WHY FRONTIX */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.why-list{display:flex;flex-direction:column;gap:24px;}
+.why-item{
+  display:flex;gap:16px;padding:24px;
+  border:1px solid var(--border);border-radius:8px;
+  background:var(--card);transition:border-color 0.3s;
+}
+.why-item:hover{border-color:var(--yellow);}
+.why-icon{
+  width:44px;height:44px;background:var(--yellow);color:var(--black);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.why-text h4{font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:6px;}
+.why-text p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+.why-visual{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:40px;text-align:center;position:relative;overflow:hidden;
+}
+.why-big-num{
+  font-family:var(--font-display);font-size:120px;font-weight:800;
+  color:var(--yellow);line-height:1;letter-spacing:-6px;opacity:0.15;
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);
+}
+.why-visual-content{position:relative;z-index:1;}
+.why-visual-content h3{
+  font-family:var(--font-display);font-size:32px;font-weight:800;
+  letter-spacing:-1px;margin-bottom:12px;
+}
+.why-visual-content p{color:var(--muted);font-size:15px;line-height:1.7;}
+.why-visual-num{
+  font-family:var(--font-display);font-size:72px;font-weight:800;
+  color:var(--yellow);letter-spacing:-3px;margin-top:24px;
+}
+
+/* TECH STACK */
+.tech-grid{
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+}
+.tech-chip{
+  padding:10px 20px;border:1px solid var(--border);
+  border-radius:100px;font-family:var(--font-mono);font-size:12px;
+  color:var(--muted);letter-spacing:1px;text-transform:uppercase;
+  transition:all 0.2s;cursor:default;background:var(--card);
+}
+.tech-chip:hover{border-color:var(--yellow);color:var(--yellow);background:var(--yellow-glow);}
+
+/* ===== ABOUT PAGE ===== */
+.about-hero{
+  padding:80px 40px;
+  background:linear-gradient(180deg,var(--deep) 0%,var(--black) 100%);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.about-hero::before{
+  content:'FRONTIX';
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:var(--font-display);font-size:200px;font-weight:800;
+  color:rgba(255,214,0,0.03);letter-spacing:-10px;pointer-events:none;
+  white-space:nowrap;
+}
+.about-hero-label{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:3px;
+  color:var(--yellow);text-transform:uppercase;margin-bottom:16px;
+}
+.about-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;max-width:700px;margin-bottom:24px;
+}
+.about-hero p{
+  font-size:17px;color:var(--muted);max-width:600px;line-height:1.8;
+}
+
+.about-story{
+  display:grid;grid-template-columns:1fr 1fr;gap:60px;
+  padding:80px 40px;align-items:start;
+}
+.about-story-text h2{
+  font-family:var(--font-display);font-size:36px;font-weight:800;
+  letter-spacing:-1.5px;margin-bottom:20px;
+}
+.about-story-text p{
+  font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:16px;
+}
+.about-highlight{
+  border-left:3px solid var(--yellow);padding-left:20px;
+  font-family:var(--font-display);font-size:20px;font-weight:600;
+  color:var(--text);line-height:1.5;margin:28px 0;
+}
+.about-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.value-card{
+  padding:24px;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;transition:border-color 0.3s;
+}
+.value-card:hover{border-color:var(--yellow);}
+.value-card h4{
+  font-family:var(--font-mono);font-size:12px;letter-spacing:2px;
+  color:var(--yellow);text-transform:uppercase;margin-bottom:8px;
+}
+.value-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+.milestones{
+  padding:80px 40px;background:var(--deep);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.timeline{
+  display:flex;flex-direction:column;gap:0;
+  max-width:800px;margin:0 auto;
+  position:relative;
+}
+.timeline::before{
+  content:'';position:absolute;left:120px;top:0;bottom:0;
+  width:1px;background:var(--border);
+}
+.timeline-item{
+  display:grid;grid-template-columns:120px 1fr;gap:40px;
+  padding:32px 0;border-bottom:1px solid var(--border);
+  position:relative;
+}
+.timeline-item:last-child{border-bottom:none;}
+.timeline-year{
+  font-family:var(--font-mono);font-size:14px;color:var(--yellow);
+  font-weight:700;text-align:right;padding-right:40px;padding-top:4px;
+}
+.timeline-dot{
+  position:absolute;left:114px;top:40px;
+  width:13px;height:13px;border-radius:50%;
+  background:var(--yellow);border:3px solid var(--black);
+}
+.timeline-content h4{
+  font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:8px;
+}
+.timeline-content p{font-size:14px;color:var(--muted);line-height:1.7;}
+
+/* ===== SERVICES PAGE ===== */
+.services-page-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.services-page-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.services-page-hero h1 span{color:var(--yellow);}
+.services-page-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.services-full{display:flex;flex-direction:column;gap:0;}
+.service-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border-bottom:1px solid var(--border);
+  min-height:280px;
+}
+.service-row:last-child{border-bottom:none;}
+.service-row-info{
+  padding:56px 48px;border-right:1px solid var(--border);
+}
+.service-row-info .num{
+  font-family:var(--font-mono);font-size:12px;color:var(--yellow);
+  letter-spacing:3px;margin-bottom:20px;opacity:0.6;
+}
+.service-row-info h3{
+  font-family:var(--font-display);font-size:28px;font-weight:800;
+  letter-spacing:-1px;margin-bottom:16px;
+}
+.service-row-info p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
+.service-row-meta{
+  padding:56px 48px;background:var(--card);
+}
+.service-row-meta h4{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:2px;
+  color:var(--yellow);text-transform:uppercase;margin-bottom:16px;
+}
+.service-row-meta ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.service-row-meta li{
+  font-size:14px;color:var(--muted);display:flex;align-items:center;gap:10px;
+}
+.service-row-meta li::before{
+  content:'→';color:var(--yellow);font-family:var(--font-mono);font-size:12px;
+}
+
+.process-section{padding:80px 40px;background:var(--deep);border-top:1px solid var(--border);}
+.process-steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;
+  border:1px solid var(--border);margin-top:48px;
+}
+.process-step{
+  padding:36px 32px;background:var(--black);
+  border-right:1px solid var(--border);
+}
+.process-step:last-child{border-right:none;}
+.process-step-num{
+  font-family:var(--font-display);font-size:56px;font-weight:800;
+  color:var(--yellow);opacity:0.2;line-height:1;margin-bottom:16px;
+}
+.process-step h4{
+  font-family:var(--font-display);font-size:18px;font-weight:700;margin-bottom:10px;
+}
+.process-step p{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* ===== PORTFOLIO ===== */
+.portfolio-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.portfolio-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.portfolio-hero h1 span{color:var(--yellow);}
+.portfolio-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.portfolio-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+  gap:1px;padding:0;background:var(--border);
+}
+.portfolio-card{
+  background:var(--card);overflow:hidden;
+  transition:background 0.3s;
+  position:relative;cursor:pointer;
+}
+.portfolio-card:hover{background:#1c1c1c;}
+.portfolio-card-img{
+  width:100%;height:220px;
+  background:linear-gradient(135deg,var(--deep) 0%,var(--card) 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+}
+.portfolio-card-img .mock-ui{
+  width:85%;background:var(--black);border:1px solid var(--border);
+  border-radius:6px;overflow:hidden;
+}
+.mock-bar{
+  height:24px;background:var(--deep);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:6px;padding:0 10px;
+}
+.mock-dot{width:8px;height:8px;border-radius:50%;}
+.mock-content{height:120px;padding:12px;display:flex;flex-direction:column;gap:8px;}
+.mock-line{height:8px;background:var(--border);border-radius:4px;}
+.mock-line.yellow{background:var(--yellow);width:60%;}
+.mock-line.short{width:40%;}
+
+.portfolio-info{padding:28px 32px;}
+.portfolio-cat{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:2px;
+  color:var(--yellow);text-transform:uppercase;margin-bottom:10px;
+}
+.portfolio-info h3{
+  font-family:var(--font-display);font-size:20px;font-weight:700;
+  letter-spacing:-0.5px;margin-bottom:8px;
+}
+.portfolio-info p{font-size:13px;color:var(--muted);line-height:1.7;}
+.portfolio-footer{
+  padding:16px 32px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.portfolio-tech-list{display:flex;gap:6px;flex-wrap:wrap;}
+.portfolio-tech-list span{
+  padding:3px 8px;background:var(--border);border-radius:3px;
+  font-family:var(--font-mono);font-size:10px;color:var(--muted);
+}
+
+/* ===== TEAM PAGE ===== */
+.team-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.team-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.team-hero h1 span{color:var(--yellow);}
+.team-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.team-section{padding:80px 40px;}
+.founders-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:24px;
+}
+.dev-grid{
+  display:grid;grid-template-columns:1fr;gap:24px;
+}
+.team-card{
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  background:var(--card);transition:all 0.3s;
+}
+.team-card:hover{border-color:var(--yellow);transform:translateY(-4px);}
+.team-card-header{
+  padding:40px 36px 28px;
+  background:linear-gradient(135deg,var(--deep) 0%,var(--card) 100%);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:24px;
+}
+.team-avatar{
+  width:80px;height:80px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--black);
+  background:var(--yellow);
+}
+.team-card.dev .team-avatar{background:var(--white);}
+.team-name{
+  font-family:var(--font-display);font-size:24px;font-weight:800;
+  letter-spacing:-0.5px;margin-bottom:4px;
+}
+.team-role{
+  font-family:var(--font-mono);font-size:11px;color:var(--yellow);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;
+}
+.team-card.dev .team-role{color:var(--muted);}
+.team-loc{
+  font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;
+}
+.team-body{padding:28px 36px;}
+.team-bio{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px;}
+.team-skills{display:flex;flex-wrap:wrap;gap:6px;}
+.team-skill{
+  padding:4px 10px;background:var(--border);border-radius:3px;
+  font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:1px;
+}
+.team-skill.highlight{background:var(--yellow-glow);border:1px solid rgba(255,214,0,0.3);color:var(--yellow);}
+.team-socials{
+  padding:20px 36px;border-top:1px solid var(--border);
+  display:flex;gap:12px;
+}
+.social-btn{
+  padding:8px 16px;background:transparent;border:1px solid var(--border);
+  color:var(--muted);font-family:var(--font-mono);font-size:11px;
+  border-radius:4px;cursor:pointer;transition:all 0.2s;letter-spacing:1px;
+}
+.social-btn:hover{border-color:var(--yellow);color:var(--yellow);}
+
+.team-culture{
+  padding:80px 40px;background:var(--deep);
+  border-top:1px solid var(--border);
+}
+.culture-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;
+  margin-top:48px;
+}
+.culture-card{
+  padding:32px;background:var(--black);border:1px solid var(--border);
+  border-radius:8px;text-align:center;transition:border-color 0.3s;
+}
+.culture-card:hover{border-color:rgba(255,214,0,0.3);}
+.culture-emoji{font-size:36px;margin-bottom:16px;display:block;}
+.culture-card h4{
+  font-family:var(--font-display);font-size:16px;font-weight:700;margin-bottom:8px;
+}
+.culture-card p{font-size:13px;color:var(--muted);line-height:1.7;}
+
+/* ===== CONTACT PAGE ===== */
+.contact-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.contact-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.contact-hero h1 span{color:var(--yellow);}
+.contact-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.contact-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  min-height:600px;border-bottom:1px solid var(--border);
+}
+.contact-form-section{padding:64px 48px;border-right:1px solid var(--border);}
+.contact-form-section h2{
+  font-family:var(--font-display);font-size:28px;font-weight:800;
+  letter-spacing:-1px;margin-bottom:32px;
+}
+.form-group{margin-bottom:24px;}
+.form-group label{
+  display:block;font-family:var(--font-mono);font-size:11px;
+  letter-spacing:2px;color:var(--yellow);text-transform:uppercase;
+  margin-bottom:8px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select{
+  width:100%;padding:14px 16px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);font-family:var(--font-body);font-size:14px;
+  border-radius:4px;outline:none;transition:border-color 0.2s;
+  resize:none;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus{border-color:var(--yellow);}
+.form-group select option{background:var(--card);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-submit{
+  width:100%;padding:16px;background:var(--yellow);color:var(--black);
+  font-family:var(--font-mono);font-size:13px;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;border:none;border-radius:4px;
+  cursor:pointer;transition:all 0.2s;margin-top:8px;
+}
+.form-submit:hover{background:var(--white);}
+.form-success{
+  display:none;padding:20px;background:var(--yellow-glow);
+  border:1px solid rgba(255,214,0,0.3);border-radius:4px;
+  font-family:var(--font-mono);font-size:13px;color:var(--yellow);
+  letter-spacing:1px;text-align:center;margin-top:16px;
+}
+
+.contact-info-section{padding:64px 48px;background:var(--card);}
+.contact-info-section h2{
+  font-family:var(--font-display);font-size:28px;font-weight:800;
+  letter-spacing:-1px;margin-bottom:32px;
+}
+.contact-item{
+  display:flex;gap:16px;padding:20px 0;border-bottom:1px solid var(--border);
+}
+.contact-item:last-of-type{border-bottom:none;}
+.contact-item-icon{
+  width:44px;height:44px;background:var(--yellow);
+  border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.contact-item-label{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:2px;
+  color:var(--yellow);text-transform:uppercase;margin-bottom:4px;
+}
+.contact-item-val{font-size:14px;color:var(--text);}
+
+.map-placeholder{
+  margin:0 40px 40px;border:1px solid var(--border);border-radius:8px;
+  height:300px;background:var(--card);display:flex;align-items:center;
+  justify-content:center;flex-direction:column;gap:12px;overflow:hidden;
+  position:relative;
+}
+.map-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,214,0,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,214,0,0.06) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.map-pin{font-size:48px;position:relative;z-index:1;}
+.map-label{
+  font-family:var(--font-mono);font-size:12px;color:var(--muted);
+  letter-spacing:2px;position:relative;z-index:1;
+}
+
+/* ===== BLOG PAGE ===== */
+.blog-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.blog-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.blog-hero h1 span{color:var(--yellow);}
+.blog-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.blog-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+  gap:1px;background:var(--border);
+}
+.blog-card{
+  background:var(--card);padding:40px;
+  transition:background 0.3s;cursor:pointer;
+}
+.blog-card:hover{background:#1a1a1a;}
+.blog-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;
+}
+.blog-cat{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:2px;
+  color:var(--yellow);text-transform:uppercase;
+  padding:4px 10px;background:var(--yellow-glow);border-radius:3px;
+}
+.blog-date{font-family:var(--font-mono);font-size:11px;color:var(--muted);}
+.blog-card h3{
+  font-family:var(--font-display);font-size:22px;font-weight:700;
+  letter-spacing:-0.5px;margin-bottom:12px;line-height:1.3;
+}
+.blog-card p{font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:20px;}
+.blog-read{
+  font-family:var(--font-mono);font-size:11px;color:var(--yellow);
+  letter-spacing:2px;text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+}
+
+/* ===== FAQ PAGE ===== */
+.faq-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.faq-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.faq-hero h1 span{color:var(--yellow);}
+.faq-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.faq-list{
+  max-width:800px;margin:0 auto;padding:60px 40px;
+  display:flex;flex-direction:column;gap:0;
+}
+.faq-item{border-bottom:1px solid var(--border);}
+.faq-q{
+  width:100%;background:transparent;border:none;
+  padding:24px 0;display:flex;justify-content:space-between;align-items:center;
+  cursor:pointer;text-align:left;gap:16px;
+}
+.faq-q-text{
+  font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--text);
+}
+.faq-icon{
+  width:28px;height:28px;border-radius:50%;
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  color:var(--yellow);flex-shrink:0;
+  font-family:var(--font-mono);font-size:16px;transition:all 0.3s;
+}
+.faq-item.open .faq-icon{background:var(--yellow);color:var(--black);}
+.faq-a{
+  display:none;padding:0 0 24px;
+  font-size:14px;color:var(--muted);line-height:1.8;
+}
+.faq-item.open .faq-a{display:block;}
+
+/* ===== PRICING PAGE ===== */
+.pricing-hero{
+  padding:80px 40px 60px;
+  background:var(--deep);border-bottom:1px solid var(--border);
+}
+.pricing-hero h1{
+  font-family:var(--font-display);font-size:clamp(36px,6vw,72px);
+  font-weight:800;letter-spacing:-3px;margin-bottom:16px;
+}
+.pricing-hero h1 span{color:var(--yellow);}
+.pricing-hero p{font-size:16px;color:var(--muted);max-width:550px;line-height:1.8;}
+
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;
+  padding:60px 40px;
+}
+.pricing-card{
+  border:1px solid var(--border);border-radius:12px;
+  background:var(--card);overflow:hidden;transition:transform 0.3s;
+}
+.pricing-card:hover{transform:translateY(-6px);}
+.pricing-card.featured{border-color:var(--yellow);}
+.pricing-head{
+  padding:32px;border-bottom:1px solid var(--border);
+}
+.pricing-card.featured .pricing-head{background:var(--yellow-glow);}
+.pricing-tier{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted);margin-bottom:12px;
+}
+.pricing-card.featured .pricing-tier{color:var(--yellow);}
+.pricing-price{
+  font-family:var(--font-display);font-size:48px;font-weight:800;
+  letter-spacing:-2px;margin-bottom:4px;
+}
+.pricing-card.featured .pricing-price{color:var(--yellow);}
+.pricing-price span{font-size:20px;font-weight:400;color:var(--muted);}
+.pricing-desc{font-size:13px;color:var(--muted);line-height:1.6;}
+.pricing-body{padding:32px;}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.pricing-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--muted);
+}
+.pricing-features li::before{
+  content:'✓';color:var(--yellow);font-weight:700;flex-shrink:0;
+}
+.pricing-cta{
+  padding:0 32px 32px;
+}
+.pricing-btn{
+  width:100%;padding:14px;background:transparent;border:1px solid var(--yellow);
+  color:var(--yellow);font-family:var(--font-mono);font-size:12px;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  border-radius:4px;cursor:pointer;transition:all 0.2s;
+}
+.pricing-btn:hover{background:var(--yellow);color:var(--black);}
+.pricing-card.featured .pricing-btn{background:var(--yellow);color:var(--black);}
+.pricing-card.featured .pricing-btn:hover{background:var(--white);}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--deep);border-top:1px solid var(--border);
+  padding:60px 40px 30px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  padding-bottom:48px;border-bottom:1px solid var(--border);
+  margin-bottom:32px;
+}
+.footer-brand{}
+.footer-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo-hex{
+  width:32px;height:32px;background:var(--yellow);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-size:10px;color:var(--black);font-weight:700;
+}
+.footer-logo-name{
+  font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--white);
+}
+.footer-logo-name span{color:var(--yellow);}
+.footer-desc{font-size:13px;color:var(--muted);line-height:1.7;max-width:280px;}
+.footer-col h4{
+  font-family:var(--font-mono);font-size:11px;letter-spacing:2px;
+  color:var(--yellow);text-transform:uppercase;margin-bottom:16px;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-col a{
+  font-size:13px;color:var(--muted);text-decoration:none;cursor:pointer;
+  transition:color 0.2s;
+}
+.footer-col a:hover{color:var(--yellow);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+}
+.footer-copy{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:1px;}
+.footer-copy span{color:var(--yellow);}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{
+  font-family:var(--font-mono);font-size:11px;color:var(--muted);
+  text-decoration:none;letter-spacing:1px;transition:color 0.2s;cursor:pointer;
+}
+.footer-links a:hover{color:var(--yellow);}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:60px 20px;}
+  .section{padding:60px 20px;}
+  .why-grid{grid-template-columns:1fr;}
+  .about-story{grid-template-columns:1fr;padding:60px 20px;}
+  .contact-layout{grid-template-columns:1fr;}
+  .contact-form-section{border-right:none;padding:40px 20px;}
+  .contact-info-section{padding:40px 20px;}
+  .service-row{grid-template-columns:1fr;}
+  .service-row-info{border-right:none;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .founders-grid{grid-template-columns:1fr;}
+  .map-placeholder{margin:0 20px 20px;}
+  .faq-list{padding:40px 20px;}
+  .pricing-grid{padding:40px 20px;}
+  .blog-hero,.team-hero,.portfolio-hero,.services-page-hero,.about-hero,.contact-hero,.faq-hero,.pricing-hero{padding:60px 20px 40px;}
+  .milestones{padding:60px 20px;}
+  .timeline::before{left:80px;}
+  .timeline-item{grid-template-columns:80px 1fr;gap:20px;}
+  .timeline-dot{left:74px;}
+  .team-section{padding:60px 20px;}
+  .team-culture{padding:60px 20px;}
+  .process-section{padding:60px 20px;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .hero-stats{gap:30px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .services-grid{grid-template-columns:1fr;}
+  .portfolio-grid{grid-template-columns:1fr;}
+  .blog-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .about-values{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+}
+
+/* Page transition */
+.page{animation:fadeUp 0.4s ease forwards;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+
+
+
+
+
+
+
+
+
+
+
+/* ===== MOBILE RESPONSIV (iOS & Android) ===== */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+/* HEAD meta taglar - <head> ichiga qo'shing */
+/*
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0a0a">
+*/
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* NAVBAR - safe area */
+nav {
+  padding-top: var(--safe-top);
+  height: calc(70px + var(--safe-top));
+  padding-left: calc(40px + var(--safe-left));
+  padding-right: calc(40px + var(--safe-right));
+}
+
+/* PAGE top offset */
+.page {
+  padding-top: calc(70px + var(--safe-top));
+}
+
+/* FOOTER - safe area */
+footer {
+  padding-bottom: calc(30px + var(--safe-bottom));
+}
+
+/* MOBILE MENU - safe area */
+.mobile-menu {
+  top: calc(70px + var(--safe-top));
+  padding-bottom: calc(20px + var(--safe-bottom));
+}
+
+/* Barcha bosiladigan elementlar uchun minimal touch target */
+a, button, .nav-links a, .lang-btn, .mobile-menu a,
+.faq-q, .pricing-btn, .form-submit, .btn-primary, .btn-outline {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Input font-size - iOS zoom oldini olish */
+.form-group input,
+.form-group textarea,
+.form-group select {
+  font-size: 16px !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* ===== TABLET: 768px - 1024px ===== */
+@media (max-width: 1024px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .about-story { grid-template-columns: 1fr; gap: 0; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .contact-form-section { border-right: none; }
+  .service-row { grid-template-columns: 1fr; }
+  .service-row-info { border-right: none; }
+  .founders-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== MOBILE: 900px va past ===== */
+@media (max-width: 900px) {
+  nav {
+    padding-left: calc(20px + var(--safe-left));
+    padding-right: calc(20px + var(--safe-right));
+  }
+
+  .nav-links { display: none !important; }
+  .hamburger { display: flex !important; }
+
+  .hero {
+    padding: 48px 20px 60px;
+    min-height: calc(100svh - 70px - var(--safe-top));
+  }
+
+  .hero-title {
+    font-size: clamp(52px, 14vw, 90px);
+    letter-spacing: -3px;
+  }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .section { padding: 60px 20px; }
+  .section-title { font-size: clamp(28px, 8vw, 48px); }
+
+  .services-grid { grid-template-columns: 1fr !important; }
+  .portfolio-grid { grid-template-columns: 1fr !important; }
+  .blog-grid { grid-template-columns: 1fr !important; }
+  .pricing-grid { grid-template-columns: 1fr; padding: 40px 20px; }
+  .about-values { grid-template-columns: 1fr 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+
+  .about-hero, .team-hero, .portfolio-hero,
+  .services-page-hero, .contact-hero,
+  .faq-hero, .pricing-hero, .blog-hero {
+    padding: 48px 20px 36px;
+  }
+
+  .about-story { padding: 40px 20px; }
+  .milestones { padding: 48px 20px; }
+  .timeline::before { left: 80px; }
+  .timeline-item { grid-template-columns: 80px 1fr; gap: 20px; }
+  .timeline-dot { left: 74px; }
+
+  .team-section { padding: 48px 20px; }
+  .team-culture { padding: 48px 20px; }
+  .process-section { padding: 48px 20px; }
+  .culture-grid { grid-template-columns: 1fr 1fr; }
+
+  .contact-form-section { padding: 40px 20px; }
+  .contact-info-section { padding: 40px 20px; }
+  .map-placeholder { margin: 0 20px 20px; }
+
+  .faq-list { padding: 32px 20px; }
+  .faq-q { min-height: 56px; }
+
+  .service-row-info { padding: 36px 20px; border-right: none; }
+  .service-row-meta { padding: 28px 20px; }
+
+  .why-grid { grid-template-columns: 1fr; }
+  .why-visual { margin-top: 16px; }
+
+  section[style*="padding:0 40px"] {
+    padding: 0 20px 60px !important;
+  }
+
+  footer { padding: 40px 20px calc(30px + var(--safe-bottom)); }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}
+
+/* ===== KichIK MOBILE: 600px va past ===== */
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: clamp(44px, 13vw, 72px);
+    letter-spacing: -2px;
+  }
+
+  .hero-btns { flex-direction: column; }
+  .btn-primary, .btn-outline { width: 100%; text-align: center; justify-content: center; }
+
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-num { font-size: 32px; }
+
+  .about-values { grid-template-columns: 1fr; }
+  .culture-grid { grid-template-columns: 1fr 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 12px; }
+
+  .why-big-num { font-size: 80px; }
+  .why-visual-num { font-size: 52px; }
+
+  .team-card-header { flex-direction: column; align-items: flex-start; }
+  .team-avatar { width: 64px; height: 64px; font-size: 22px; }
+
+  .pricing-price { font-size: 38px; }
+
+  .form-row { grid-template-columns: 1fr !important; }
+
+  .timeline::before { left: 56px; }
+  .timeline-item { grid-template-columns: 56px 1fr; gap: 14px; }
+  .timeline-dot { left: 50px; }
+  .timeline-year { font-size: 11px; padding-right: 16px; }
+
+  .section-title { font-size: clamp(24px, 9vw, 40px); }
+
+  .service-row-info h3 { font-size: 22px; }
+
+  .blog-card { padding: 24px 16px; }
+  .blog-card h3 { font-size: 17px; }
+
+  .mobile-menu a { font-size: 14px; padding: 15px 16px; }
+}
+
+/* ===== JUDA KICHIK: 380px va past ===== */
+@media (max-width: 380px) {
+  .hero-title { font-size: 40px; letter-spacing: -1.5px; }
+  .nav-logo-name { font-size: 18px; }
+  .hero-badge { font-size: 9px; letter-spacing: 1px; }
+  .stat-num { font-size: 28px; }
+  .culture-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr; }
+}
+
+/* ===== LANDSCAPE MODE ===== */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    min-height: auto;
+    padding: 32px 20px 40px;
+  }
+  .hero-title { font-size: clamp(36px, 8vw, 60px); }
+  .mobile-menu {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ===== SCROLL: iOS smooth ===== */
+.mobile-menu,
+.page {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash">
+  <div class="splash-logo">
+    <div class="splash-logo-icon">FX</div>
+    <div class="splash-logo-text">Front<span>ix</span></div>
+  </div>
+  <div class="splash-tagline" data-i18n="splash_tag">IT Solutions & Digital Innovation</div>
+  <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-hex">FX</div>
+    <div class="nav-logo-name">Front<span>ix</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" data-i18n="nav_home">Home</a></li>
+    <li><a onclick="showPage('about')" data-i18n="nav_about">About</a></li>
+    <li><a onclick="showPage('services')" data-i18n="nav_services">Services</a></li>
+    <li><a onclick="showPage('team')" data-i18n="nav_team">Team</a></li>
+    <li><a onclick="showPage('blog')" data-i18n="nav_blog">Blog</a></li>
+    <li><a onclick="showPage('pricing')" data-i18n="nav_pricing">Pricing</a></li>
+    <li><a onclick="showPage('faq')" data-i18n="nav_faq">FAQ</a></li>
+    <li><a onclick="showPage('contact')" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+      <button class="lang-btn" onclick="setLang('ru')">RU</button>
+      <button class="lang-btn" onclick="setLang('en')">EN</button>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <a onclick="showPage('home');closeMenu()" data-i18n="nav_home">Home</a>
+  <a onclick="showPage('about');closeMenu()" data-i18n="nav_about">About</a>
+  <a onclick="showPage('services');closeMenu()" data-i18n="nav_services">Services</a>
+  <a onclick="showPage('portfolio');closeMenu()" data-i18n="nav_portfolio">Portfolio</a>
+  <a onclick="showPage('team');closeMenu()" data-i18n="nav_team">Team</a>
+  <a onclick="showPage('blog');closeMenu()" data-i18n="nav_blog">Blog</a>
+  <a onclick="showPage('pricing');closeMenu()" data-i18n="nav_pricing">Pricing</a>
+  <a onclick="showPage('faq');closeMenu()" data-i18n="nav_faq">FAQ</a>
+  <a onclick="showPage('contact');closeMenu()" data-i18n="nav_contact">Contact</a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" onclick="setLang('uz')">UZ</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+/* ===== HOME PAGE  ===== */
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      <span data-i18n="hero_badge">Toshkent, O'zbekiston · Est. 2026</span>
+    </div>
+    <h1 class="hero-title">
+      <span data-i18n="hero_title_1">We Build</span><br>
+      <span class="yellow" data-i18n="hero_title_2">Digital</span><br>
+      <span class="outline" data-i18n="hero_title_3">Future</span>
+    </h1>
+    <p class="hero-desc" data-i18n="hero_desc">Frontix — zamonaviy IT kompaniya. Web ilovalar, mobil dasturlar va korporativ yechimlar yaratamiz. Biznesingizni raqamli dunyoga olib chiqamiz.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('services')" data-i18n="hero_btn1">Xizmatlar</button>
+      <button class="btn-outline" onclick="showPage('contact')" data-i18n="hero_btn2">Bog'lanish</button>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label" data-i18n="stat1">Loyihalar</div>
+      </div>
+      <div>
+        <div class="stat-num">30+</div>
+        <div class="stat-label" data-i18n="stat2">Mijozlar</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label" data-i18n="stat3">Yillik tajriba</div>
+      </div>
+      <div>
+        <div class="stat-num">10</div>
+        <div class="stat-label" data-i18n="stat4">Jamoa a'zolari</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <div class="ticker-track" id="ticker-track">
+      <span class="ticker-item">WEB DEVELOPMENT <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">MOBILE APPS <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">UI/UX DESIGN <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">IT CONSULTING <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">E-COMMERCE <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">CLOUD SOLUTIONS <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">SEO & MARKETING <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">WEB DEVELOPMENT <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">MOBILE APPS <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">UI/UX DESIGN <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">IT CONSULTING <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">E-COMMERCE <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">CLOUD SOLUTIONS <span class="ticker-sep">◆</span></span>
+      <span class="ticker-item">SEO & MARKETING <span class="ticker-sep">◆</span></span>
+        </div>
+  </div>
+
+  <section class="section">
+    <div class="section-header">
+      <div class="section-label" data-i18n="services_label">Xizmatlarimiz</div>
+      <h2 class="section-title" data-i18n="services_title">Biz nima qilamiz?</h2>
+      <p class="section-sub" data-i18n="services_sub">Biznesingizni o'stirish uchun zamonaviy texnologiyalar asosida yechimlar taqdim etamiz.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">🌐</div>
+        <div class="service-name" data-i18n="s1_name">Web Dasturlash</div>
+        <p class="service-desc" data-i18n="s1_desc">React, Vue, Node.js va boshqa zamonaviy texnologiyalar asosida tez va ishonchli veb ilovalar yaratamiz.</p>
+        <div class="service-tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">TypeScript</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">📱</div>
+        <div class="service-name" data-i18n="s2_name">Mobil Ilovalar</div>
+        <p class="service-desc" data-i18n="s2_desc">iOS va Android uchun native va cross-platform mobil ilovalar ishlab chiqamiz.</p>
+        <div class="service-tags"><span class="tag">Flutter</span><span class="tag">React Native</span><span class="tag">Swift</span></div>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">🎨</div>
+        <div class="service-name" data-i18n="s3_name">UI/UX Dizayn</div>
+        <p class="service-desc" data-i18n="s3_desc">Foydalanuvchi tajribasini birinchi o'ringa qo'yib, chiroyli va qulay interfeys yaratamiz.</p>
+        <div class="service-tags"><span class="tag">Figma</span><span class="tag">Prototyping</span><span class="tag">Research</span></div>
+      </div>
+     
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon">🛒</div>
+        <div class="service-name" data-i18n="s5_name">E-Commerce</div>
+        <p class="service-desc" data-i18n="s5_desc">To'liq funksional onlayn do'konlar — to'lov tizimlari, omborxona va yetkazib berish integratsiyasi.</p>
+        <div class="service-tags"><span class="tag">Shopify</span><span class="tag">WooCommerce</span><span class="tag">Custom</span></div>
+      </div>
+      
+    </div>
+  </section>
+
+  <section class="section" style="background:var(--deep);border-top:1px solid var(--border);">
+    <div class="section-header">
+      <div class="section-label" data-i18n="why_label">Nima uchun Frontix?</div>
+      <h2 class="section-title" data-i18n="why_title">Bizni tanlang</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <div class="why-text">
+            <h4 data-i18n="why1_t">Tez yetkazib berish</h4>
+            <p data-i18n="why1_d">Agile metodologiya asosida loyihalarni belgilangan muddatda topshiramiz. Sprint rejalashtirish va doimiy kommunikatsiya.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💎</div>
+          <div class="why-text">
+            <h4 data-i18n="why2_t">Yuqori sifat</h4>
+            <p data-i18n="why2_d">Har bir kod qatori review qilinadi. Avtomatik testlar va CI/CD pipeline orqali sifat nazorati.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🤝</div>
+          <div class="why-text">
+            <h4 data-i18n="why3_t">24/7 Qo'llab-quvvatlash</h4>
+            <p data-i18n="why3_d">Loyiha yakunlangandan keyin ham texnik yordam. Doimiy monitoring va tezkor muammo hal qilish.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💰</div>
+          <div class="why-text">
+            <h4 data-i18n="why4_t">Qulay narxlar</h4>
+            <p data-i18n="why4_d">O'zbekistondagi eng raqobatbardosh narxlarda jahon standartlarida xizmat. Narx/sifat nisbati eng yuqori.</p>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <div class="why-big-num">4+</div>
+        <div class="why-visual-content">
+          <h3 data-i18n="why_v_t">Yillik Tajriba</h3>
+          <p data-i18n="why_v_d">2026-yildan buyon O'zbekiston va xorijiy bozorlar uchun innovatsion IT yechimlari yaratamiz.</p>
+          <div class="why-visual-num">50+</div>
+          <div class="stat-label" data-i18n="why_v_s">Muvaffaqiyatli loyihalar</div>
+          <br><br>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align:center;">
+    <div class="section-label" data-i18n="tech_label">Texnologiyalar</div>
+    <h2 class="section-title" style="margin-bottom:48px;" data-i18n="tech_title">Ishlatgan texnologiyalar</h2>
+    <div class="tech-grid">
+      <div class="tech-chip">React</div><div class="tech-chip">Vue.js</div>
+      <div class="tech-chip">Next.js</div><div class="tech-chip">Node.js</div>
+      <div class="tech-chip">Python</div><div class="tech-chip">Django</div>
+      <div class="tech-chip">Flutter</div><div class="tech-chip">React Native</div>
+      <div class="tech-chip">PostgreSQL</div><div class="tech-chip">MongoDB</div>
+      <div class="tech-chip">Redis</div><div class="tech-chip">Docker</div>
+      <div class="tech-chip">Kubernetes</div><div class="tech-chip">AWS</div>
+      <div class="tech-chip">Google Cloud</div><div class="tech-chip">TypeScript</div>
+      <div class="tech-chip">GraphQL</div><div class="tech-chip">Figma</div>
+    </div>
+  </section>
+
+  <section style="padding:0 40px 80px;text-align:center;">
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:64px;position:relative;overflow:hidden;">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,214,0,0.05) 0%,transparent 70%);pointer-events:none;"></div>
+      <div class="section-label" data-i18n="cta_label">Loyiha boshlang</div>
+      <h2 style="font-family:var(--font-display);font-size:clamp(28px,4vw,48px);font-weight:800;letter-spacing:-2px;margin-bottom:16px;" data-i18n="cta_title">Biznes g'oyangiz bormi?</h2>
+      <p style="color:var(--muted);max-width:480px;margin:0 auto 32px;font-size:16px;line-height:1.7;" data-i18n="cta_desc">Biz bilan gaplashing. Bepul konsultatsiya va loyiha narxi hisob-kitobini oling.</p>
+      <button class="btn-primary" onclick="showPage('contact')" data-i18n="cta_btn">Bepul Konsultatsiya</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <div class="about-hero-label" data-i18n="about_label">Biz haqimizda</div>
+    <h1 data-i18n="about_h1">Raqamli kelajak<br>yaratuvchilar</h1>
+    <p data-i18n="about_p">Frontix — 2026-yilda tashkil etilgan O'zbekiston IT kompaniyasi. Bizning maqsad: mahalliy bizneslarni global texnologiyalar bilan qurollantirish.</p>
+  </div>
+
+  <div class="about-story">
+    <div class="about-story-text">
+      <h2 data-i18n="about_story_t">Bizning tariximiz</h2>
+      <p data-i18n="about_story_p1">Frontix 2026-yilda ikkita dasturchi tomonidan kichik startap sifatida boshlandi. Dastlabki ish stolidan bugungi kuchli jamoaga qadar yo'l uzun va qiziqarli bo'ldi.</p>
+      <div class="about-highlight" data-i18n="about_highlight">"Har bir loyiha — bu mijozning orzu-niyatlarini amalga oshirish imkoniyati."</div>
+      <p data-i18n="about_story_p2">Bugungi kunda bizda 10 nafar mutaxassis ishlaydi. Biz web dasturlash, mobil ilovalar, dizayn va cloud yechimlar sohasida O'zbekistondagi eng ishonchli IT hamkorlardan birimiz.</p>
+      <p data-i18n="about_story_p3">50 dan ortiq mijoz bizga ishonib, ularning biznesini raqamlashtirish jarayonida yetakchi hamkor sifatida tanilgan. Har yili 30+ yangi loyiha muvaffaqiyatli yakunlanadi.</p>
+    </div>
+    <div>
+      <div class="about-values">
+        <div class="value-card">
+          <h4 data-i18n="val1_t">Innovatsiya</h4>
+          <p data-i18n="val1_d">Eng yangi texnologiyalar bilan doimo rivojlanib boramiz.</p>
+        </div>
+        <div class="value-card">
+          <h4 data-i18n="val2_t">Shaffoflik</h4>
+          <p data-i18n="val2_d">Mijozlar bilan ochiq va halol muloqot — bizning asosiy qoidamiz.</p>
+        </div>
+        <div class="value-card">
+          <h4 data-i18n="val3_t">Sifat</h4>
+          <p data-i18n="val3_d">Har bir loyihada faqat eng yuqori standartlarga rioya qilamiz.</p>
+        </div>
+        <div class="value-card">
+          <h4 data-i18n="val4_t">Jamoa ruhi</h4>
+          <p data-i18n="val4_d">Birga o'samiz, birga muvaffaqiyatga erishamiz.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestones">
+    <div class="section-header" style="padding:0;">
+      <div class="section-label" data-i18n="timeline_label">Tarix</div>
+      <h2 class="section-title" data-i18n="timeline_title">Muhim bosqichlar</h2>
+    </div>
+    <br><br>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4 data-i18n="tl1_t">Kompaniya tashkil etildi</h4>
+          <p data-i18n="tl1_d">Frontix 2 ta founder tomonidan Toshkentda boshlandi. Birinchi 3 ta loyiha muvaffaqiyatli bajarildi.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4 data-i18n="tl2_t">Jamoa kengaydi</h4>
+          <p data-i18n="tl2_d">Jamoaga 10 nafar yangi mutaxassis qo'shildi. 20+ loyiha bajarildi, birinchi xorijiy mijoz bilan shartnoma.</p>
+        </div>
+      </div>
+    
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h4 data-i18n="tl5_t">50+ loyiha milestone</h4>
+          <p data-i18n="tl5_d">40-loyiha bayram qilindi. AI integration xizmatlar ishga tushirildi. 10 nafar full-time xodim.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SERVICES PAGE ===================== -->
+<div class="page" id="page-services">
+  <div class="services-page-hero">
+    <div class="section-label" data-i18n="serv_label">Xizmatlar</div>
+    <h1><span data-i18n="serv_h1a">Bizning</span> <span data-i18n="serv_h1b">Xizmatlar</span></h1>
+    <p data-i18n="serv_p">Har qanday o'lchamdagi biznes uchun to'liq IT yechimlar. Konsultatsiyadan to texnik qo'llab-quvvatlashgacha.</p>
+  </div>
+
+  <div class="services-full">
+    <div class="service-row">
+      <div class="service-row-info">
+        <div class="num">01</div>
+        <h3 data-i18n="sf1_t">Web Dasturlash</h3>
+        <p data-i18n="sf1_p">Korxonalar uchun korporativ saytlardan tortib, murakkab SaaS platformalargacha. React, Vue, Angular frontend; Node.js, Python, PHP backend texnologiyalar.</p>
+        <button class="btn-outline" onclick="showPage('contact')" data-i18n="serv_order">Buyurtma berish</button>
+      </div>
+      <div class="service-row-meta">
+        <h4 data-i18n="serv_includes">Nima kiradi:</h4>
+        <ul>
+          <li data-i18n="sf1_i1">Responsive dizayn va cross-browser muvofiqlik</li>
+          <li data-i18n="sf1_i2">SEO optimallashtirish va Core Web Vitals</li>
+          <li data-i18n="sf1_i3">API integratsiyalar va backend</li>
+          <li data-i18n="sf1_i4">Admin panel va CMS</li>
+          <li data-i18n="sf1_i5">Performance monitoring</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-row-info">
+        <div class="num">02</div>
+        <h3 data-i18n="sf2_t">Mobil Ilovalar</h3>
+        <p data-i18n="sf2_p">Flutter yoki React Native bilan iOS va Android uchun bitta codebase. Native ishlash tezligi, chiroyli UI, push notifications va offline mode.</p>
+        <button class="btn-outline" onclick="showPage('contact')" data-i18n="serv_order">Buyurtma berish</button>
+      </div>
+      <div class="service-row-meta">
+        <h4 data-i18n="serv_includes">Nima kiradi:</h4>
+        <ul>
+          <li data-i18n="sf2_i1">App Store va Google Play publishing</li>
+          <li data-i18n="sf2_i2">Push notifications va real-time sync</li>
+          <li data-i18n="sf2_i3">To'lov tizimlari integratsiyasi</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-row-info">
+        <div class="num">03</div>
+        <h3 data-i18n="sf3_t">UI/UX Dizayn</h3>
+        <p data-i18n="sf3_p">Foydalanuvchi tadqiqotidan tortib, yakuniy prototipgacha. Figma-da high-fidelity mockuplar, dizayn sistemalar va interaktiv prototiplar.</p>
+        <button class="btn-outline" onclick="showPage('contact')" data-i18n="serv_order">Buyurtma berish</button>
+      </div>
+      <div class="service-row-meta">
+        <h4 data-i18n="serv_includes">Nima kiradi:</h4>
+        <ul>
+          <li data-i18n="sf3_i1">User research va persona yaratish</li>
+          <li data-i18n="sf3_i2">Wireframe va prototip</li>
+          <li data-i18n="sf3_i3">Dizayn sistema va komponent kutubxona</li>
+          <li data-i18n="sf3_i4">Usability testing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="service-row-info">
+        <div class="num">04</div>
+        <h3 data-i18n="sf4_t">IT Konsalting</h3>
+        <p data-i18n="sf4_p">Biznesingizning raqamli transformatsiyasini rejalashtiramiz. Texnologiya tanlash, arxitektura loyihalash va team building bo'yicha ekspert maslahat.</p>
+        <button class="btn-outline" onclick="showPage('contact')" data-i18n="serv_order">Buyurtma berish</button>
+      </div>
+      <div class="service-row-meta">
+        <h4 data-i18n="serv_includes">Nima kiradi:</h4>
+        <ul>
+          <li data-i18n="sf4_i1">Biznes tahlil va audit</li>
+          <li data-i18n="sf4_i2">Texnologiya roadmap</li>
+          <li data-i18n="sf4_i3">ROI hisob-kitob va budjetlash</li>
+          <li data-i18n="sf4_i4">Team training va onboarding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-section">
+    <div class="section-label" data-i18n="process_label">Jarayon</div>
+    <h2 class="section-title" data-i18n="process_title">Qanday ishlaymiz?</h2>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="process-step-num">01</div>
+        <h4 data-i18n="ps1_t">Tahlil</h4>
+        <p data-i18n="ps1_d">Loyiha talablari, maqsadlar va texnik cheklovlarni batafsil o'rganamiz.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">02</div>
+        <h4 data-i18n="ps2_t">Rejalashtirish</h4>
+        <p data-i18n="ps2_d">Arxitektura, texnologiya tanlash va sprint reja tuzamiz.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">03</div>
+        <h4 data-i18n="ps3_t">Dizayn</h4>
+        <p data-i18n="ps3_d">UI/UX prototiplar yaratib, mijoz bilan kelishib olamiz.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">04</div>
+        <h4 data-i18n="ps4_t">Dasturlash</h4>
+        <p data-i18n="ps4_d">Agile metodologiya bo'yicha bosqichma-bosqich ishlab chiqish.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">05</div>
+        <h4 data-i18n="ps5_t">Testlash</h4>
+        <p data-i18n="ps5_d">Har bir funksiya avtomatik va qo'lda testlanadi.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-step-num">06</div>
+        <h4 data-i18n="ps6_t">Topshirish</h4>
+        <p data-i18n="ps6_d">Deploy, trening va keyingi qo'llab-quvvatlash.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== TEAM PAGE ===================== -->
+<div class="page" id="page-team">
+  <div class="team-hero">
+    <div class="section-label" data-i18n="team_label">Jamoa</div>
+    <h1>Bizning <span class="yellow" data-i18n="team_h1">Jamoa</span></h1>
+    <p data-i18n="team_p">Frontix jamoasi — har biri sohasining mutaxassisi bo'lgan 10 nafar professional. Biz birga muvaffaqiyat yaratamiz.</p>
+  </div>
+  <div class="team-section">
+    <div class="section-label" data-i18n="founders_label">Asoschilar</div>
+    <h2 class="section-title" style="margin-bottom:40px;" data-i18n="founders_title">Co-Founders</h2>
+    <div class="founders-grid">
+      <div class="team-card">
+        <div class="team-card-header">
+          <div class="team-avatar">KX</div>
+          <div>
+            <div class="team-name" data-i18n="f1_name">Komron Xamdamov</div>
+            <div class="team-role" data-i18n="f1_role">CEO & Co-Founder</div>
+            <div class="team-loc">📍 <span data-i18n="f1_loc">Toshkent, O'zbekiston</span></div>
+          </div>
+        </div>
+        <div class="team-body">
+          <p class="team-bio" data-i18n="f1_bio">1 yillik IT sohasidagi tajriba. TUIT bitiruvchisi. Startup ekosistema va biznes rivojlantirish bo'yicha ekspert. Frontixni noldan bugungi darajaga olib chiqqan vizioner rahbar. 3 ta startup asoschilik tajribasi bor.</p>
+         
+        </div>
+       
+      </div>
+      <div class="team-card">
+        <div class="team-card-header">
+          <div class="team-avatar">IU</div>
+          <div>
+            <div class="team-name" data-i18n="f2_name">Ismail Uluğbekov</div>
+            <div class="team-role" data-i18n="f2_role">CTO & Co-Founder</div>
+            <div class="team-loc">📍 <span data-i18n="f2_loc">Toshkent, O'zbekiston</span></div>
+          </div>
+        </div>
+        <div class="team-body">
+          <p class="team-bio" data-i18n="f2_bio">Full-stack arxitektor, 2 yillik dasturlash tajribasi. Oliy matematika va informatika bo'yicha magistr darajasi. Cloud infratuzilma va microservices arxitektura mutaxassisi. AWS Certified Solutions Architect.</p>
+         
+        </div>
+        
+      </div>
+    </div>
+
+    <br><br>
+<div class="team-section">
+  <div class="section-label" data-i18n="dev_label">Dasturchilar</div>
+  <h2 class="section-title" style="margin-bottom:40px;" data-i18n="dev_title">Workers</h2>
+
+  <div class="founders-grid"> <!-- shu classni ishlatyapmiz -->
+
+    <div class="team-card">
+      <div class="team-card-header">
+        <div class="team-avatar" style="background:var(--card);border:2px solid var(--yellow);color:var(--yellow);">JT</div>
+        <div>
+          <div class="team-name" data-i18n="d1_name">Javohir Tashpulatov</div>
+          <div class="team-role" data-i18n="d1_role">Senior Full-Stack Developer</div>
+          <div class="team-loc">📍 <span data-i18n="d1_loc">Toshkent, O'zbekiston</span></div>
+        </div>
+      </div>
+      <div class="team-body">
+        <p class="team-bio" data-i18n="d1_bio">
+          Frontend va Backend bo'yicha 3 yillik tajriba. React, TypeScript va Node.js mutaxassisi.
+        </p>
+      </div>
+    </div>
+
+    <div class="team-card">
+      <div class="team-card-header">
+        <div class="team-avatar" style="background:var(--card);border:2px solid var(--yellow);color:var(--yellow);">AA</div>
+        <div>
+          <div class="team-name">Abdurahmon Axunjanov</div>
+          <div class="team-role">Administrator</div>
+          <div class="team-loc">📍 Toshkent, O'zbekiston</div>
+        </div>
+      </div>
+      <div class="team-body">
+        <p class="team-bio" data-i18n="d2_bio">
+          Administrator&Menejer.3 yillik tajriba
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+</div>
+  </div>
+
+  <div class="team-culture">
+    <div class="section-label" data-i18n="culture_label">Madaniyat</div>
+    <h2 class="section-title" data-i18n="culture_title">Bizning qadriyatlar</h2>
+    <div class="culture-grid">
+      <div class="culture-card"><span class="culture-emoji">🚀</span><h4 data-i18n="c1_t">Tez o'sish</h4><p data-i18n="c1_d">Har oy yangi texnologiya o'rganish — bizning odatimiz.</p></div>
+      <div class="culture-card"><span class="culture-emoji">💡</span><h4 data-i18n="c2_t">Kreativlik</h4><p data-i18n="c2_d">Standart fikrlamayiz, har doim yangicha yondashuv izlaymiz.</p></div>
+      <div class="culture-card"><span class="culture-emoji">🤝</span><h4 data-i18n="c3_t">Hamkorlik</h4><p data-i18n="c3_d">Muammo yolg'iz emas, birga hal qilamiz.</p></div>
+      <div class="culture-card"><span class="culture-emoji">⚖️</span><h4 data-i18n="c4_t">Work-Life Balance</h4><p data-i18n="c4_d">Sog'lom ish muhiti — yuqori unumdorlikka kalit.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BLOG PAGE ===================== -->
+<div class="page" id="page-blog">
+  <div class="blog-hero">
+    <div class="section-label" data-i18n="blog_label">Blog</div>
+    <h1 data-i18n="blog_h1">IT <span class="yellow" data-i18n="blog_h1b">Yangiliklarlar</span></h1>
+    <p data-i18n="blog_p">Texnologiya dunyosidagi so'nggi yangaliklar, foydali maqolalar va bizning tajribalar.</p>
+  </div>
+  <div class="blog-grid" style="margin:40px;">
+    <div class="blog-card">
+      <div class="blog-meta"><span class="blog-cat" data-i18n="bc1">Web Dev</span><span class="blog-date">Jan 2025</span></div>
+      <h3 data-i18n="b1_t">React 19 — Nima yangiliklar bor?</h3>
+      <p data-i18n="b1_d">React 19 ning eng muhim o'zgarishlari: Server Components, concurrent features va yangi hooks. Loyihangizda qanday qo'llash mumkin?</p>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta"><span class="blog-cat" data-i18n="bc2">Career</span><span class="blog-date">Dec 2024</span></div>
+      <h3 data-i18n="b2_t">2025-yilda IT sohasida qaysi ko'nikmalar kerak?</h3>
+      <p data-i18n="b2_d">AI, Cloud va Cybersecurity — kelajakdagi IT mutaxassisi nimalarni bilishi kerak? Frontix ekspertlarining javobi.</p>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta"><span class="blog-cat" data-i18n="bc3">Mobile</span><span class="blog-date">Nov 2024</span></div>
+      <h3 data-i18n="b3_t">Flutter vs React Native: 2025 taqqoslash</h3>
+      <p data-i18n="b3_d">Har ikki framework ham kuchli. Qaysi birini tanlash kerak? Real loyiha tajribasiga asoslangan batafsil taqqoslash.</p>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta"><span class="blog-cat" data-i18n="bc4">DevOps</span><span class="blog-date">Oct 2024</span></div>
+      <h3 data-i18n="b4_t">Kubernetes bilan microservices arxitektura</h3>
+      <p data-i18n="b4_d">Katta miqyosli loyihalar uchun Kubernetes ochish va deploy qilish jarayonini avtomatlashtirishning eng yaxshi amaliyotlari.</p>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta"><span class="blog-cat" data-i18n="bc5">Design</span><span class="blog-date">Sep 2024</span></div>
+      <h3 data-i18n="b5_t">UI/UX dizayni — yangi yondashuvlar</h3>
+      <p data-i18n="b5_d">Dark mode, glassmorphism va neumorphism — zamonaviy UI trendlari. Foydalanuvchilarga yoqadigan interfeys qanday yaratiladi?</p>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta"><span class="blog-cat" data-i18n="bc6">AI</span><span class="blog-date">Aug 2024</span></div>
+      <h3 data-i18n="b6_t">AI ni web ilovasiga qanday integratsiya qilish?</h3>
+      <p data-i18n="b6_d">OpenAI, Gemini va boshqa AI API larni loyihangizga qo'shish. Amaliy misollar va kod namunalar bilan.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== FAQ PAGE ===================== -->
+<div class="page" id="page-faq">
+  <div class="faq-hero">
+    <div class="section-label" data-i18n="faq_label">FAQ</div>
+    <h1 data-i18n="faq_h1">Ko'p beriladigan <span class="yellow" data-i18n="faq_h1b">savollar</span></h1>
+    <p data-i18n="faq_p">Mijozlarimiz ko'p so'raydigan savollarga javoblar. Javob topa olmadingizmi? Biz bilan bog'laning.</p>
+  </div>
+  <div class="faq-list" id="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text" data-i18n="fq1">Loyiha narxi qancha?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="fa1">Narx loyiha murakkabligiga bog'liq. Oddiy sayt $100 dan boshlanadi, murakkab platformalar uchun narx alohida kelishiladi. Bepul konsultatsiyada aniq narx beramiz.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text" data-i18n="fq2">Loyiha qancha vaqt oladi?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="fa2">Oddiy sayt 2-4 hafta, o'rta murakkablikdagi loyihalar 1-3 oy, katta platformalar 3-6 oy davom etadi. Muddatlar aniq kelishiladi va buzilmaydi.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text" data-i18n="fq3">To'lov qanday amalga oshiriladi?</span>
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a" data-i18n="fa3">Odatda 50% avans, 50% loyiha yakunida. Bank o'tkazma, PayMe, Click va boshqa usullar qabul qilinadi. Korporativ mijozlar uchun naqd to'lov ham mumkin.</div>
+    </div>
+    
+  </div>
+</div>
+
+<!-- ===================== PRICING PAGE ===================== -->
+<div class="page" id="page-pricing">
+  <div class="pricing-hero">
+    <div class="section-label" data-i18n="price_label">Narxlar</div>
+    <h1 data-i18n="price_h1">Shaffof <span class="yellow" data-i18n="price_h1b">Narxlar</span></h1>
+    <p data-i18n="price_p">Har qanday byudjet uchun mos paket. Barcha narxlar so'mga ekvivalent, USD da ko'rsatilgan.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-head">
+        <div class="pricing-tier" data-i18n="pt1">Starter</div>
+        <div class="pricing-price">$100<span data-i18n="pt_from"> dan</span></div>
+        <p class="pricing-desc" data-i18n="pd1">Kichik biznes va shaxsiy saytlar uchun.</p>
+      </div>
+      <div class="pricing-body">
+        <ul class="pricing-features">
+          <li data-i18n="pf1_1">5 sahifali responsive sayt</li>
+          <li data-i18n="pf1_2">Mobil moslashtirilgan dizayn</li>
+          <li data-i18n="pf1_3">SEO asosiy optimallashtirish</li>
+          <li data-i18n="pf1_4">Aloqa formasi</li>
+          <li data-i18n="pf1_6">Hosting sozlash</li>
+        </ul>
+      </div>
+      <div class="pricing-cta"><button class="pricing-btn" onclick="showPage('contact')" data-i18n="price_order">Buyurtma berish</button></div>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-head">
+        <div class="pricing-tier" data-i18n="pt2">Business ⭐</div>
+        <div class="pricing-price">$150<span data-i18n="pt_from"> dan</span></div>
+        <p class="pricing-desc" data-i18n="pd2">O'rta biznes va korporativ kompaniyalar uchun.</p>
+      </div>
+      <div class="pricing-body">
+        <ul class="pricing-features">
+          <li data-i18n="pf2_1">Custom web ilova</li>
+          <li data-i18n="pf2_2">Admin panel va CMS</li>
+          <li data-i18n="pf2_3">API integratsiyalar</li>
+          <li data-i18n="pf2_4">To'lov tizimi</li>
+          <li data-i18n="pf2_7">SSL va xavfsizlik</li>
+        </ul>
+      </div>
+      <div class="pricing-cta"><button class="pricing-btn" onclick="showPage('contact')" data-i18n="price_order">Buyurtma berish</button></div>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-head">
+        <div class="pricing-tier" data-i18n="pt3">Enterprise</div>
+        <div class="pricing-price" data-i18n="pe_price">Individual</div>
+        <p class="pricing-desc" data-i18n="pd3">Yirik kompaniyalar va murakkab platformalar uchun.</p>
+      </div>
+      <div class="pricing-body">
+        <ul class="pricing-features">
+          <li data-i18n="pf3_1">To'liq custom platformalar</li>
+          <li data-i18n="pf3_2">Microservices arxitektura</li>
+          <li data-i18n="pf3_3">Cloud infratuzilma (AWS/GCP)</li>
+          <li data-i18n="pf3_4">Mobil ilova (iOS + Android)</li>
+          <li data-i18n="pf3_6">Dedicated support manager</li>
+          <li data-i18n="pf3_7">SLA kafolat</li>
+        </ul>
+      </div>
+      <div class="pricing-cta"><button class="pricing-btn" onclick="showPage('contact')" data-i18n="price_consult">Konsultatsiya olish</button></div>
+    </div>
+  </div>
+</div>
+
+  <!-- ===================== CONTACT PAGE ===================== -->
+  <div class="page" id="page-contact">
+    <div class="contact-hero">
+      <div class="section-label" data-i18n="cont_label">Aloqa</div>
+    <h1 data-i18n="cont_h1">Biz bilan <span class="yellow" data-i18n="cont_h1b">Bog'laning</span></h1>
+    <p data-i18n="cont_p">Loyiha g'oyangiz bormi? Savol yoki taklifingiz bormi? Biz sizga yordam berishdan xursandmiz.</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-form-section">
+      <h2 data-i18n="form_title">Xabar yuboring</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="form_name">Ismingiz</label>
+          <input type="text" id="fname" placeholder="Asilbek Karimov">
+        </div>
+        <div class="form-group">
+          <label data-i18n="form_email">Email</label>
+          <input type="email" id="femail" placeholder="asilbek@example.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_phone">Telefon</label>
+        <input type="tel" id="fphone" placeholder="+998 90 123 45 67">
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_service">Xizmat turi</label>
+        <select id="fservice">
+          <option data-i18n="fso">Tanlang...</option>
+          <option data-i18n="fs1">Web dasturlash</option>
+          <option data-i18n="fs2">Mobil ilova</option>
+          <option data-i18n="fs3">UI/UX dizayn</option>
+          <option data-i18n="fs4">IT konsalting</option>
+          <option data-i18n="fs5">Boshqa</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="form_msg">Xabar</label>
+        <textarea id="fmsg" rows="5" placeholder="Loyihangiz haqida aytib bering..."></textarea>
+      </div>
+
+<button class="form-submit" onclick="submitForm()">
+  Xabar Yuborish →
+</button>
+
+      <div class="form-success" id="form-success" data-i18n="form_ok">✓ Xabaringiz muvaffaqiyatli yuborildi! Tez orada bog'lanamiz.</div>
+    </div>
+
+    <div class="contact-info-section">
+      <h2 data-i18n="info_title">Aloqa ma'lumotlari</h2>
+      <div class="contact-item">
+       
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <div class="contact-item-label" data-i18n="ci_phone">Telefon</div>
+          <div class="contact-item-val">+998 90 816 98 33</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <div class="contact-item-label" data-i18n="ci_email">Email</div>
+          <div class="contact-item-val">frontixf@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">🕐</div>
+        <div>
+          <div class="contact-item-label" data-i18n="ci_hours">Ish vaqti</div>
+          <div class="contact-item-val" data-i18n="ci_hours_v">Du-Ju: 9:00–18:00 · Sha: 10:00–15:00</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">💬</div>
+        <div>
+          <div class="contact-item-label">Telegram</div>
+          <div class="contact-item-val">@frontix7755</div>
+        </div>
+      </div>
+      <br>
+
+<a href="https://t.me/frontix7755" target="_blank" class="btn-primary" style="display:block; text-align:center; width:100%;">
+  Telegram orqali yozish
+</a>
+
+
+    </div>
+  </div>
+
+  <div class="map-placeholder">
+    <div class="map-grid"></div>
+    <div class="map-pin">📍</div>
+    <div class="map-label" data-i18n="map_label">FRONTIX HQ · TOSHKENT</div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <div class="footer-logo-hex">FX</div>
+        <div class="footer-logo-name">Front<span>ix</span></div>
+      </div>
+      <p class="footer-desc" data-i18n="footer_desc">O'zbekistonning yetakchi IT kompaniyasi. Web, mobil va cloud yechimlar sohasida professional xizmatlar.</p>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc1_title">Xizmatlar</h4>
+      <ul>
+        <li><a onclick="showPage('services')" data-i18n="fc1_1">Web dasturlash</a></li>
+        <li><a onclick="showPage('services')" data-i18n="fc1_2">Mobil ilovalar</a></li>
+        <li><a onclick="showPage('services')" data-i18n="fc1_3">UI/UX dizayn</a></li>
+        <li><a onclick="showPage('services')" data-i18n="fc1_4">Cloud yechimlar</a></li>
+        <li><a onclick="showPage('services')" data-i18n="fc1_5">IT konsalting</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc2_title">Kompaniya</h4>
+      <ul>
+        <li><a onclick="showPage('about')" data-i18n="fc2_1">Biz haqimizda</a></li>
+        <li><a onclick="showPage('team')" data-i18n="fc2_2">Jamoa</a></li>        <li><a onclick="showPage('pricing')" data-i18n="fc2_5">Narxlar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4 data-i18n="fc3_title">Aloqa</h4>
+      <ul>
+        <li><a onclick="showPage('contact')">frontixf@gmail.com</a></li>
+        <li><a>+998 90 816 98 33</a></li>
+        <li><a onclick="showPage('faq')" data-i18n="fc3_faq">Ko'p so'raladigan savollar</a></li>
+        <li><a onclick="showPage('contact')" data-i18n="fc3_support">Texnik qo'llab-quvvatlash</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 <span>Frontix</span>. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></div>
+    <div class="footer-links">
+      <a data-i18n="footer_privacy">Maxfiylik siyosati</a>
+      <a data-i18n="footer_terms">Foydalanish shartlari</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ===== TRANSLATIONS =====
+const i18n = {
+  uz: {
+    splash_tag:"IT Solutions & Digital Innovation",
+    nav_home:"Bosh sahifa",nav_about:"Haqimizda",nav_services:"Xizmatlar",
+    nav_portfolio:"Portfolio",nav_team:"Jamoa",nav_blog:"Blog",
+    nav_pricing:"Narxlar",nav_faq:"FAQ",nav_contact:"Aloqa",
+    hero_badge:"Toshkent, O'zbekiston · Est. 2026",
+    hero_title_1:"Biz Yaratamiz",hero_title_2:"Raqamli",hero_title_3:"Kelajak",
+    hero_desc:"Frontix — zamonaviy IT kompaniya. Web ilovalar, mobil dasturlar va korporativ yechimlar yaratamiz. Biznesingizni raqamli dunyoga olib chiqamiz.",
+    hero_btn1:"Xizmatlar",hero_btn2:"Bog'lanish",
+    stat1:"Loyihalar",stat2:"Mijozlar",stat3:"Yillik tajriba",stat4:"Jamoa a'zolari",
+    services_label:"Xizmatlarimiz",services_title:"Biz nima qilamiz?",
+    services_sub:"Biznesingizni o'stirish uchun zamonaviy texnologiyalar asosida yechimlar taqdim etamiz.",
+    s1_name:"Web Dasturlash",s1_desc:"React, Vue, Node.js va boshqa zamonaviy texnologiyalar asosida tez va ishonchli veb ilovalar yaratamiz.",
+    s2_name:"Mobil Ilovalar",s2_desc:"iOS va Android uchun native va cross-platform mobil ilovalar ishlab chiqamiz.",
+    s3_name:"UI/UX Dizayn",s3_desc:"Foydalanuvchi tajribasini birinchi o'ringa qo'yib, chiroyli va qulay interfeys yaratamiz.",
+    s4_name:"Cloud Yechimlar",s4_desc:"AWS, Google Cloud va Azure platformalarida masshtablanadigan infratuzilmalar quramiz.",
+    s5_name:"E-Commerce",s5_desc:"To'liq funksional onlayn do'konlar — to'lov tizimlari, omborxona va yetkazib berish integratsiyasi.",
+    s6_name:"Kiberxavfsizlik",s6_desc:"Ma'lumotlaringiz va tizimlaringizni zamonaviy xavfsizlik yechimlar bilan himoya qilamiz.",
+    why_label:"Nima uchun Frontix?",why_title:"Bizni tanlang",
+    why1_t:"Tez yetkazib berish",why1_d:"Agile metodologiya asosida loyihalarni belgilangan muddatda topshiramiz.",
+    why2_t:"Yuqori sifat",why2_d:"Har bir kod qatori review qilinadi. Avtomatik testlar va CI/CD pipeline.",
+    why3_t:"24/7 Qo'llab-quvvatlash",why3_d:"Loyiha yakunlangandan keyin ham texnik yordam. Doimiy monitoring.",
+    why4_t:"Qulay narxlar",why4_d:"O'zbekistondagi eng raqobatbardosh narxlarda jahon standartlarida xizmat.",
+    why_v_t:"Yillik Tajriba",why_v_d:"2020-yildan buyon O'zbekiston va xorijiy bozorlar uchun innovatsion IT yechimlari.",
+    why_v_s:"Muvaffaqiyatli loyihalar",why_btn:"Portfolio ko'rish",
+    tech_label:"Texnologiyalar",tech_title:"Ishlatgan texnologiyalar",
+    cta_label:"Loyiha boshlang",cta_title:"Biznes g'oyangiz bormi?",
+    cta_desc:"Biz bilan gaplashing. Bepul konsultatsiya va loyiha narxi hisob-kitobini oling.",
+    cta_btn:"Bepul Konsultatsiya",
+    about_label:"Biz haqimizda",about_h1:"Raqamli kelajak\nyaratuvchilar",
+    about_p:"Frontix — 2026-yilda tashkil etilgan O'zbekiston IT kompaniyasi.",
+    about_story_t:"Bizning tariximiz",
+    about_story_p1:"Frontix 2026-yilda ikkita dasturchi tomonidan kichik startap sifatida boshlandi.",
+    about_highlight:'"Har bir loyiha — bu mijozning orzu-niyatlarini amalga oshirish imkoniyati."',
+    about_story_p2:"Bugungi kunda bizda 10 nafar mutaxassis ishlaydi.",
+    about_story_p3:"50 dan ortiq mijoz bizga ishonib, ularning biznesini raqamlashtirishda yetakchi hamkor.",
+    val1_t:"Innovatsiya",val1_d:"Eng yangi texnologiyalar bilan doimo rivojlanib boramiz.",
+    val2_t:"Shaffoflik",val2_d:"Mijozlar bilan ochiq va halol muloqot — bizning asosiy qoidamiz.",
+    val3_t:"Sifat",val3_d:"Har bir loyihada faqat eng yuqori standartlarga rioya qilamiz.",
+    val4_t:"Jamoa ruhi",val4_d:"Birga o'samiz, birga muvaffaqiyatga erishamiz.",
+    timeline_label:"Tarix",timeline_title:"Muhim bosqichlar",
+    tl1_t:"Kompaniya tashkil etildi",tl1_d:"Frontix 2 ta founder tomonidan Toshkentda boshlandi.",
+    tl2_t:"Jamoa kengaydi",tl2_d:"Jamoaga 10 nafar yangi mutaxassis qo'shildi. 20+ loyiha bajarildi.",
+    tl3_t:"Xalqaro bozorga chiqish",tl3_d:"Rossiya, UAE va Turkiya bozorlarida mijozlar ortdi.",
+    tl4_t:"Yangi ofis va kengayish",tl4_d:"Toshkentda zamonaviy ofis ochildi. Cloud va AI yo'nalishlar qo'shildi.",
+    tl5_t:"50+ loyiha milestone",tl5_d:"40-loyiha bayram qilindi. AI integration xizmatlar ishga tushirildi.",
+    serv_label:"Xizmatlar",serv_h1a:"Bizning",serv_h1b:"Xizmatlar",
+    serv_p:"Har qanday o'lchamdagi biznes uchun to'liq IT yechimlar.",
+    sf1_t:"Web Dasturlash",sf1_p:"Korxonalar uchun korporativ saytlardan tortib, murakkab SaaS platformalargacha.",
+    sf1_i1:"Responsive dizayn",sf1_i2:"SEO optimallashtirish",sf1_i3:"API integratsiyalar",sf1_i4:"Admin panel",sf1_i5:"Performance monitoring",
+    sf2_t:"Mobil Ilovalar",sf2_p:"Flutter yoki React Native bilan iOS va Android uchun bitta codebase.",
+    sf2_i1:"App Store publishing",sf2_i2:"Push notifications",sf2_i3:"To'lov tizimlari",sf2_i4:"Analytics",sf2_i5:"6 oylik support",
+    sf3_t:"UI/UX Dizayn",sf3_p:"Foydalanuvchi tadqiqotidan tortib, yakuniy prototipgacha.",
+    sf3_i1:"User research",sf3_i2:"Wireframe va prototip",sf3_i3:"Dizayn sistema",sf3_i4:"Usability testing",sf3_i5:"Handoff guide",
+    sf4_t:"IT Konsalting",sf4_p:"Biznesingizning raqamli transformatsiyasini rejalashtiramiz.",
+    sf4_i1:"Biznes tahlil",sf4_i2:"Texnologiya roadmap",sf4_i3:"ROI hisob-kitob",sf4_i4:"Team training",sf4_i5:"Ekspert maslahat",
+    serv_order:"Buyurtma berish",serv_includes:"Nima kiradi:",
+    process_label:"Jarayon",process_title:"Qanday ishlaymiz?",
+    ps1_t:"Tahlil",ps1_d:"Loyiha talablari va maqsadlarni o'rganamiz.",
+    ps2_t:"Rejalashtirish",ps2_d:"Arxitektura va sprint reja tuzamiz.",
+    ps3_t:"Dizayn",ps3_d:"UI/UX prototiplar yaratamiz.",
+    ps4_t:"Dasturlash",ps4_d:"Agile metodologiya bo'yicha ishlab chiqish.",
+    ps5_t:"Testlash",ps5_d:"Har bir funksiya testlanadi.",
+    ps6_t:"Topshirish",ps6_d:"Deploy va qo'llab-quvvatlash.",
+    port_label:"Portfolio",port_h1a:"Bizning",port_h1b:"Ishlar",
+    port_p:"50+ muvaffaqiyatli loyihalardan tanlanma.",
+    pcat1:"E-Commerce",pcat2:"Fintech",pcat3:"EduTech",pcat4:"Logistics",pcat5:"Healthcare",pcat6:"Real Estate",
+    p1_t:"MegaMart Online",p1_d:"O'zbekistonning yetakchi onlayn savdo platformasi.",
+    p2_t:"PayUz Wallet",p2_d:"Mobil to'lov ilovasi. 10,000+ aktiv foydalanuvchi.",
+    p3_t:"LearnUz Platform",p3_d:"O'zbek tilidagi online ta'lim platformasi.",
+    p4_t:"CargoTrack System",p4_d:"Yuk tashish kompaniyasi uchun real-time tracking sistema.",
+    p5_t:"MedBook App",p5_d:"Tibbiy navbat olish va shifokor bilan online konsultatsiya.",
+    p6_t:"UzHouse Portal",p6_d:"Ko'chmas mulk sotish va ijaraga berish platformasi.",
+    team_label:"Jamoa",team_h1:"Jamoa",
+    team_p:"Frontix jamoasi — har biri sohasining mutaxassisi bo'lgan 10 nafar professional.",
+    founders_label:"Asoschilar",founders_title:"Co-Founders",
+    f1_name:"Komron Xamdamov",f1_role:"developer & Co-Founder",f1_loc:"Toshkent, O'zbekiston",
+    f1_bio:"2 yillik IT sohasidagi tajriba. FRONTED.",
+    f2_name:"Ismail Uluğbekov",f2_role:"developer & Co-Founder",f2_loc:"Toshkent, O'zbekiston",
+    f2_bio:"3 yillik IT sohasidagi tajriba. FRONTED.",
+    dev_label:"Dasturchilar",dev_title:"Workers",
+    d1_name:"Javohir Tashpulatov",d1_role:"DEVELOPER",d1_loc:"Toshkent, O'zbekiston",
+    d1_bio:"Frontend va Backend bo'yicha 3 yillik tajriba. ",
+    d2_bio:"Administrator&Manager. 3 yillik tajriba.",
+    culture_label:"Madaniyat",culture_title:"Bizning qadriyatlar",
+    c1_t:"Tez o'sish",c1_d:"Har oy yangi texnologiya o'rganish — bizning odatimiz.",
+    c2_t:"Kreativlik",c2_d:"Standart fikrlamayiz, har doim yangicha yondashuv izlaymiz.",
+    c3_t:"Hamkorlik",c3_d:"Muammo yolg'iz emas, birga hal qilamiz.",
+    c4_t:"Work-Life Balance",c4_d:"Sog'lom ish muhiti — yuqori unumdorlikka kalit.",
+    blog_label:"Blog",blog_h1:"IT",blog_h1b:"Maqolalar",
+    blog_p:"Texnologiya dunyosidagi so'nggi yangaliklar va foydali maqolalar.",
+    bc1:"Web Dev",bc2:"Career",bc3:"Mobile",bc4:"DevOps",bc5:"Design",bc6:"AI",
+    b1_t:"React 19 — Nima yangiliklar bor?",b1_d:"React 19 ning eng muhim o'zgarishlari: Server Components va yangi hooks.",
+    b2_t:"2025-yilda IT sohasida qaysi ko'nikmalar kerak?",b2_d:"AI, Cloud va Cybersecurity — kelajakdagi IT mutaxassisi nimalarni bilishi kerak?",
+    b3_t:"Flutter vs React Native: 2025 taqqoslash",b3_d:"Qaysi birini tanlash kerak? Real loyiha tajribasiga asoslangan taqqoslash.",
+    b4_t:"Kubernetes bilan microservices arxitektura",b4_d:"Katta miqyosli loyihalar uchun eng yaxshi amaliyotlar.",
+    b5_t:"UI/UX dizayni — yangi yondashuvlar",b5_d:"Zamonaviy UI trendlari va chiroyli interfeys yaratish.",
+    b6_t:"AI ni web ilovasiga qanday integratsiya qilish?",b6_d:"OpenAI va boshqa AI API larni loyihangizga qo'shish.",
+    faq_label:"FAQ",faq_h1:"Ko'p beriladigan",faq_h1b:"savollar",
+    faq_p:"Mijozlarimiz ko'p so'raydigan savollarga javoblar.",
+    fq1:"Loyiha narxi qancha?",fa1:"Narx loyiha murakkabligiga bog'liq. Oddiy sayt $150 dan boshlanadi.",
+    fq2:"Loyiha qancha vaqt oladi?",fa2:"Oddiy sayt 2-4 hafta, o'rta murakkablik 1-3 oy, katta platformalar 3-6 oy.",
+    fq3:"To'lov qanday amalga oshiriladi?",fa3:"50% avans, 50% loyiha yakunida. Bank o'tkazma, PayMe, Click qabul qilinadi.",
+    fq4:"Loyiha yakunlangandan keyin support bormi?",fa4:"3 oylik bepul qo'llab-quvvatlash. Undan keyin oylik shartnoma mumkin.",
+    fq5:"Xorijiy mijozlar bilan ishlaysizmi?",fa5:"Ha! Rossiya, UAE va Yevropa. Ingliz, rus, o'zbek tillarida muloqot.",
+    fq6:"Tayyor CMS yoki custom?",fa6:"Sodda saytlar uchun WordPress, murakkab biznes uchun custom.",
+    price_label:"Narxlar",price_h1:"Shaffof",price_h1b:"Narxlar",
+    price_p:"Har qanday byudjet uchun mos paket.",
+    pt1:"Starter",pt2:"Business ⭐",pt3:"Enterprise",pt_from:" dan",
+    pd1:"Kichik biznes va shaxsiy saytlar uchun.",pd2:"O'rta biznes va korporativ kompaniyalar uchun.",pd3:"Yirik kompaniyalar va murakkab platformalar uchun.",
+    pf1_1:"5 sahifali responsive sayt",pf1_2:"Mobil moslashtirilgan dizayn",pf1_3:"SEO optimallashtirish",pf1_4:"Aloqa formasi",pf1_5:"2 haftalik support",pf1_6:"Hosting sozlash",
+    pf2_1:"Custom web ilova",pf2_2:"Admin panel va CMS",pf2_3:"API integratsiyalar",pf2_4:"To'lov tizimi",pf2_5:"3 oylik support",pf2_6:"Monitoring",pf2_7:"SSL va xavfsizlik",
+    pf3_1:"To'liq custom platformalar",pf3_2:"Microservices arxitektura",pf3_3:"Cloud infratuzilma",pf3_4:"Mobil ilova (iOS + Android)",pf3_5:"12 oylik support",pf3_6:"Dedicated manager",pf3_7:"SLA kafolat",
+    pe_price:"Individual",price_order:"Buyurtma berish",price_consult:"Konsultatsiya olish",
+    cont_label:"Aloqa",cont_h1:"Biz bilan",cont_h1b:"Bog'laning",
+    cont_p:"Loyiha g'oyangiz bormi? Savol yoki taklifingiz bormi?",
+    form_title:"Xabar yuboring",form_name:"Ismingiz",form_email:"Email",form_phone:"Telefon",
+    form_service:"Xizmat turi",form_msg:"Xabar",form_send:"Xabar Yuborish →",
+    fso:"Tanlang...",fs1:"Web dasturlash",fs2:"Mobil ilova",fs3:"UI/UX dizayn",fs4:"IT konsalting",fs5:"Boshqa",
+    form_ok:"✓ Xabaringiz muvaffaqiyatli yuborildi!",
+    info_title:"Aloqa ma'lumotlari",
+    ci_addr:"Manzil",ci_addr_v:"Toshkent sh.",
+    ci_phone:"Telefon",ci_email:"Email",ci_hours:"Ish vaqti",ci_hours_v:"Du-Ju: 13:00–23:00 · Sha: 10:00–15:00",
+    tg_btn:"Telegram orqali yozish",map_label:"FRONTIX HQ · TOSHKENT ",
+    footer_desc:"O'zbekistonning yetakchi IT kompaniyasi. Web, mobil va cloud yechimlar sohasida professional xizmatlar.",
+    fc1_title:"Xizmatlar",fc1_1:"Web dasturlash",fc1_2:"Mobil ilovalar",fc1_3:"UI/UX dizayn",fc1_4:"Cloud yechimlar",fc1_5:"IT konsalting",
+    fc2_title:"Kompaniya",fc2_1:"Biz haqimizda",fc2_2:"Jamoa",fc2_3:"Portfolio",fc2_4:"Blog",fc2_5:"Narxlar",
+    fc3_title:"Aloqa",fc3_faq:"Ko'p so'raladigan savollar",fc3_support:"Texnik qo'llab-quvvatlash",
+    footer_rights:"Barcha huquqlar himoyalangan.",footer_privacy:"Maxfiylik siyosati",footer_terms:"Foydalanish shartlari",
+  },
+  ru: {
+    splash_tag:"IT Решения и Цифровые Инновации",
+    nav_home:"Главная",nav_about:"О нас",nav_services:"Услуги",
+    nav_portfolio:"Портфолио",nav_team:"Команда",nav_blog:"Блог",
+    nav_pricing:"Цены",nav_faq:"FAQ",nav_contact:"Контакт",
+    hero_badge:"Ташкент, Узбекистан · Est. 2026",
+    hero_title_1:"Мы Создаём",hero_title_2:"Цифровое",hero_title_3:"Будущее",
+    hero_desc:"Frontix — современная IT-компания. Создаём веб-приложения, мобильные программы и корпоративные решения. Переводим ваш бизнес в цифровой мир.",
+    hero_btn1:"Услуги",hero_btn2:"Связаться",
+    stat1:"Проектов",stat2:"Клиентов",stat3:"Лет опыта",stat4:"Членов команды",
+    services_label:"Наши услуги",services_title:"Что мы делаем?",
+    services_sub:"Предоставляем решения на основе современных технологий для роста вашего бизнеса.",
+    s1_name:"Веб-разработка",s1_desc:"Создаём быстрые и надёжные веб-приложения на React, Vue, Node.js.",
+    s2_name:"Мобильные Приложения",s2_desc:"Разрабатываем native и cross-platform мобильные приложения для iOS и Android.",
+    s3_name:"UI/UX Дизайн",s3_desc:"Создаём красивый и удобный интерфейс, ставя пользовательский опыт на первое место.",
+    s4_name:"Облачные Решения",s4_desc:"Строим масштабируемую инфраструктуру на AWS, Google Cloud и Azure.",
+    s5_name:"E-Commerce",s5_desc:"Полнофункциональные интернет-магазины с платёжными системами.",
+    s6_name:"Кибербезопасность",s6_desc:"Защищаем ваши данные и системы современными решениями безопасности.",
+    why_label:"Почему Frontix?",why_title:"Выберите нас",
+    why1_t:"Быстрая доставка",why1_d:"Сдаём проекты в срок по методологии Agile.",
+    why2_t:"Высокое качество",why2_d:"Каждая строка кода проходит review. Автоматические тесты и CI/CD.",
+    why3_t:"Поддержка 24/7",why3_d:"Техническая помощь даже после завершения проекта.",
+    why4_t:"Доступные цены",why4_d:"Услуги мирового уровня по самым конкурентным ценам в Узбекистане.",
+    why_v_t:"Лет Опыта",why_v_d:"С 2026 года создаём инновационные IT-решения для узбекского и зарубежного рынков.",
+    why_v_s:"Успешных проектов",why_btn:"Смотреть портфолио",
+    tech_label:"Технологии",tech_title:"Используемые технологии",
+    cta_label:"Начните проект",cta_title:"Есть бизнес-идея?",
+    cta_desc:"Поговорите с нами. Получите бесплатную консультацию и расчёт стоимости проекта.",
+    cta_btn:"Бесплатная Консультация",
+    about_label:"О нас",about_h1:"Создатели\nцифрового будущего",
+    about_p:"Frontix — IT-компания из Узбекистана, основанная в 2026 году.",
+    about_story_t:"Наша история",
+    about_story_p1:"Frontix начинался как небольшой стартап двух разработчиков в 2026 году.",
+    about_highlight:'"Каждый проект — возможность воплотить мечты клиента в реальность."',
+    about_story_p2:"Сегодня в нашей команде работает 10 специалистов.",
+    about_story_p3:"Более 80 клиентов доверяют нам цифровизацию своего бизнеса.",
+    val1_t:"Инновации",val1_d:"Постоянно развиваемся с новейшими технологиями.",
+    val2_t:"Прозрачность",val2_d:"Открытое и честное общение с клиентами — наше главное правило.",
+    val3_t:"Качество",val3_d:"В каждом проекте придерживаемся только высших стандартов.",
+    val4_t:"Командный дух",val4_d:"Растём вместе, достигаем успеха вместе.",
+    timeline_label:"История",timeline_title:"Ключевые этапы",
+    tl1_t:"Основание компании",tl1_d:"Frontix основан двумя фаундерами в Ташкенте.",
+    tl2_t:"Рост команды",tl2_d:"Добавились 5 новых специалистов. Выполнено 20+ проектов.",
+    tl3_t:"Выход на международный рынок",tl3_d:"Клиенты в России, UAE и Турции. 50+ проектов завершено.",
+    tl4_t:"Новый офис и расширение",tl4_d:"Открыт современный офис в Ташкенте. Добавлены Cloud и AI направления.",
+    tl5_t:"Milestone 50+ проектов",tl5_d:"Отпраздновали 40-й проект. Запущены AI integration сервисы.",
+    serv_label:"Услуги",serv_h1a:"Наши",serv_h1b:"Услуги",
+    serv_p:"Полные IT-решения для бизнеса любого масштаба.",
+    sf1_t:"Веб-разработка",sf1_p:"От корпоративных сайтов до сложных SaaS-платформ.",
+    sf1_i1:"Responsive дизайн",sf1_i2:"SEO оптимизация",sf1_i3:"API интеграции",sf1_i4:"Admin панель",sf1_i5:"Мониторинг",
+    sf2_t:"Мобильные Приложения",sf2_p:"Flutter или React Native для iOS и Android.",
+    sf2_i1:"Публикация в App Store",sf2_i2:"Push уведомления",sf2_i3:"Платёжные системы",sf2_i4:"Аналитика",sf2_i5:"6 месяцев поддержки",
+    sf3_t:"UI/UX Дизайн",sf3_p:"От исследования пользователей до финального прототипа.",
+    sf3_i1:"User research",sf3_i2:"Wireframe и прототип",sf3_i3:"Дизайн-система",sf3_i4:"Тестирование удобства",sf3_i5:"Handoff руководство",
+    sf4_t:"IT Консалтинг",sf4_p:"Планируем цифровую трансформацию вашего бизнеса.",
+    sf4_i1:"Бизнес-анализ",sf4_i2:"Технологическая дорожная карта",sf4_i3:"Расчёт ROI",sf4_i4:"Обучение команды",sf4_i5:"Экспертные советы",
+    serv_order:"Заказать",serv_includes:"Что входит:",
+    process_label:"Процесс",process_title:"Как мы работаем?",
+    ps1_t:"Анализ",ps1_d:"Изучаем требования и цели проекта.",
+    ps2_t:"Планирование",ps2_d:"Составляем архитектуру и план спринтов.",
+    ps3_t:"Дизайн",ps3_d:"Создаём UI/UX прототипы.",
+    ps4_t:"Разработка",ps4_d:"Разработка по методологии Agile.",
+    ps5_t:"Тестирование",ps5_d:"Тестируется каждая функция.",
+    ps6_t:"Сдача",ps6_d:"Деплой и поддержка.",
+    port_label:"Портфолио",port_h1a:"Наши",port_h1b:"Работы",
+    port_p:"Выборка из 50+ успешных проектов.",
+    pcat1:"E-Commerce",pcat2:"Fintech",pcat3:"EduTech",pcat4:"Логистика",pcat5:"Здравоохранение",pcat6:"Недвижимость",
+    p1_t:"MegaMart Online",p1_d:"Ведущая онлайн-торговая платформа Узбекистана.",
+    p2_t:"PayUz Wallet",p2_d:"Мобильное платёжное приложение. 10,000+ активных пользователей.",
+    p3_t:"LearnUz Platform",p3_d:"Онлайн-платформа обучения на узбекском языке.",
+    p4_t:"CargoTrack System",p4_d:"Система отслеживания грузов в реальном времени.",
+    p5_t:"MedBook App",p5_d:"Запись на приём и онлайн-консультация с врачом.",
+    p6_t:"UzHouse Portal",p6_d:"Платформа продажи и аренды недвижимости.",
+    team_label:"Команда",team_h1:"Команда",
+    team_p:"Команда Frontix — 10 профессионалов, каждый специалист в своей области.",
+    founders_label:"Основатели",founders_title:"Co-Founders",
+    f1_name:"Komron Xamdamov",f1_role:"CEO & Co-Founder",f1_loc:"Ташкент, Узбекистан",
+    f1_bio:"2 года опыта в IT. FRONTEND",
+    f2_name:"Ismail Ulugbekov",f2_role:"CTO & Co-Founder",f2_loc:"Ташкент, Узбекистан",
+    f2_bio:"3 года опыта в IT. FRONTEND",
+    dev_label:"Разработчики",dev_title:"Developers",
+    d1_name:"Javohir Tashpulatov",d1_role:" Developer",d1_loc:"Ташкент, Узбекистан",
+    d1_bio:"3 года опыта во frontend и backend. ",
+    d2_bio:"Администратор и менеджер. 3 года опыта.",
+    culture_label:"Культура",culture_title:"Наши ценности",
+    c1_t:"Быстрый рост",c1_d:"Изучать новые технологии каждый месяц — наша привычка.",
+    c2_t:"Креативность",c2_d:"Не мыслим шаблонами, всегда ищем новый подход.",
+    c3_t:"Сотрудничество",c3_d:"Проблему решаем не в одиночку, а вместе.",
+    c4_t:"Work-Life Balance",c4_d:"Здоровая рабочая среда — ключ к высокой производительности.",
+    blog_label:"Блог",blog_h1:"IT",blog_h1b:"Новости",
+    blog_p:"Последние новости мира технологий и полезные статьи.",
+    bc1:"Веб",bc2:"Карьера",bc3:"Мобайл",bc4:"DevOps",bc5:"Дизайн",bc6:"AI",
+    b1_t:"React 19 — что нового?",b1_d:"Важнейшие изменения React 19: Server Components и новые хуки.",
+    b2_t:"Какие навыки нужны в IT в 2025?",b2_d:"AI, Cloud и Cybersecurity — что должен знать будущий IT-специалист?",
+    b3_t:"Flutter vs React Native: сравнение 2025",b3_d:"Что выбрать? Подробное сравнение на основе реального опыта.",
+    b4_t:"Microservices с Kubernetes",b4_d:"Лучшие практики для крупных проектов.",
+    b5_t:"UI/UX дизайн — новые подходы",b5_d:"Современные UI тренды и создание красивого интерфейса.",
+    b6_t:"Как интегрировать AI в веб-приложение?",b6_d:"OpenAI и другие AI API в вашем проекте.",
+    faq_label:"FAQ",faq_h1:"Часто задаваемые",faq_h1b:"вопросы",
+    faq_p:"Ответы на вопросы, которые чаще всего задают наши клиенты.",
+    fq1:"Сколько стоит проект?",fa1:"Цена зависит от сложности. Простой сайт от $150, сложные платформы обсуждаются индивидуально.",
+    fq2:"Сколько времени занимает проект?",fa2:"Простой сайт 2-4 недели, средней сложности 1-3 месяца, крупные платформы 3-6 месяцев.",
+    fq3:"Как производится оплата?",fa3:"50% предоплата, 50% по завершении. Банковский перевод, PayMe, Click.",
+    fq4:"Есть ли поддержка после завершения?",fa4:"3 месяца бесплатной поддержки. Далее возможен ежемесячный договор.",
+    fq5:"Работаете ли с зарубежными клиентами?",fa5:"Да! Россия, UAE, Европа. Общаемся на русском, узбекском и английском.",
+    fq6:"Готовая CMS или кастомная разработка?",fa6:"Оба варианта. WordPress для простых сайтов, custom для сложной бизнес-логики.",
+    price_label:"Цены",price_h1:"Прозрачные",price_h1b:"Цены",
+    price_p:"Подходящий пакет для любого бюджета.",
+    pt1:"Starter",pt2:"Business ⭐",pt3:"Enterprise",pt_from:" от",
+    pd1:"Для малого бизнеса и личных сайтов.",pd2:"Для среднего бизнеса и корпоративных компаний.",pd3:"Для крупных компаний и сложных платформ.",
+    pf1_1:"5-страничный responsive сайт",pf1_2:"Мобильный дизайн",pf1_3:"Базовая SEO оптимизация",pf1_4:"Форма обратной связи",pf1_5:"2 недели поддержки",pf1_6:"Настройка хостинга",
+    pf2_1:"Кастомное веб-приложение",pf2_2:"Admin панель и CMS",pf2_3:"API интеграции",pf2_4:"Платёжная система",pf2_5:"3 месяца поддержки",pf2_6:"Мониторинг",pf2_7:"SSL и безопасность",
+    pf3_1:"Полностью кастомные платформы",pf3_2:"Microservices архитектура",pf3_3:"Cloud инфраструктура",pf3_4:"Мобильное приложение (iOS + Android)",pf3_5:"12 месяцев поддержки",pf3_6:"Dedicated менеджер",pf3_7:"SLA гарантия",
+    pe_price:"Индивидуально",price_order:"Заказать",price_consult:"Получить консультацию",
+    cont_label:"Контакт",cont_h1:"Свяжитесь",cont_h1b:"с нами",
+    cont_p:"Есть идея проекта? Вопросы или предложения? Мы рады помочь.",
+    form_title:"Отправьте сообщение",form_name:"Ваше имя",form_email:"Email",form_phone:"Телефон",
+    form_service:"Тип услуги",form_msg:"Сообщение",form_send:"Отправить →",
+    fso:"Выберите...",fs1:"Веб-разработка",fs2:"Мобильное приложение",fs3:"UI/UX дизайн",fs4:"IT консалтинг",fs5:"Другое",
+    form_ok:"✓ Сообщение успешно отправлено!",
+    info_title:"Контактная информация",
+    ci_addr:"Адрес",ci_addr_v:"г. Ташкент",
+    ci_phone:"Телефон",ci_email:"Email",ci_hours:"Рабочее время",ci_hours_v:"Пн-Пт: 13:00–23:00 · Сб: 10:00–15:00",
+    tg_btn:"Написать в Telegram",map_label:"FRONTIX HQ · ТАШКЕНТ ",
+    footer_desc:"Ведущая IT-компания Узбекистана. Профессиональные услуги в сфере web, mobile и cloud решений.",
+    fc1_title:"Услуги",fc1_1:"Веб-разработка",fc1_2:"Мобильные приложения",fc1_3:"UI/UX дизайн",fc1_4:"Облачные решения",fc1_5:"IT консалтинг",
+    fc2_title:"Компания",fc2_1:"О нас",fc2_2:"Команда",fc2_3:"Портфолио",fc2_4:"Блог",fc2_5:"Цены",
+    fc3_title:"Контакт",fc3_faq:"Часто задаваемые вопросы",fc3_support:"Техническая поддержка",
+    footer_rights:"Все права защищены.",footer_privacy:"Политика конфиденциальности",footer_terms:"Условия использования",
+  },
+  en: {
+    splash_tag:"IT Solutions & Digital Innovation",
+    nav_home:"Home",nav_about:"About",nav_services:"Services",
+    nav_portfolio:"Portfolio",nav_team:"Team",nav_blog:"Blog",
+    nav_pricing:"Pricing",nav_faq:"FAQ",nav_contact:"Contact",
+    hero_badge:"Tashkent, Uzbekistan · Est. 2026",
+    hero_title_1:"We Build",hero_title_2:"Digital",hero_title_3:"Future",
+    hero_desc:"Frontix is a modern IT company. We create web applications, mobile apps, and enterprise solutions to bring your business to the digital world.",
+    hero_btn1:"Our Services",hero_btn2:"Get in Touch",
+    stat1:"Projects",stat2:"Clients",stat3:"Years Experience",stat4:"Team Members",
+    services_label:"Our Services",services_title:"What we do?",
+    services_sub:"We provide cutting-edge technology solutions to grow your business.",
+    s1_name:"Web Development",s1_desc:"We build fast, reliable web applications using React, Vue, Node.js and modern technologies.",
+    s2_name:"Mobile Apps",s2_desc:"We develop native and cross-platform mobile apps for iOS and Android.",
+    s3_name:"UI/UX Design",s3_desc:"We create beautiful, intuitive interfaces putting user experience first.",
+    s4_name:"Cloud Solutions",s4_desc:"We build scalable infrastructure on AWS, Google Cloud and Azure.",
+    s5_name:"E-Commerce",s5_desc:"Full-featured online stores with payment systems, inventory and delivery integration.",
+    s6_name:"Cybersecurity",s6_desc:"We protect your data and systems with modern security solutions.",
+    why_label:"Why Frontix?",why_title:"Choose us",
+    why1_t:"Fast Delivery",why1_d:"We deliver projects on time using Agile methodology.",
+    why2_t:"High Quality",why2_d:"Every line of code is reviewed. Automated tests and CI/CD pipeline.",
+    why3_t:"24/7 Support",why3_d:"Technical support even after project completion. Continuous monitoring.",
+    why4_t:"Affordable Prices",why4_d:"World-class service at the most competitive prices in Uzbekistan.",
+    why_v_t:"Years Experience",why_v_d:"Since 2020, creating innovative IT solutions for Uzbek and international markets.",
+    why_v_s:"Successful projects",why_btn:"View Portfolio",
+    tech_label:"Technology",tech_title:"Technologies we use",
+    cta_label:"Start a project",cta_title:"Have a business idea?",
+    cta_desc:"Talk to us. Get a free consultation and project cost estimate.",
+    cta_btn:"Free Consultation",
+    about_label:"About us",about_h1:"Building the\nDigital Future",
+    about_p:"Frontix is an Uzbekistan IT company founded in 2026.",
+    about_story_t:"Our Story",
+    about_story_p1:"Frontix started as a small startup by two developers in 2026.",
+    about_highlight:'"Every project is an opportunity to make a client\'s dreams come true."',
+    about_story_p2:"Today we have 10 specialists working with us.",
+    about_story_p3:"Over 80 clients trust us as their leading digital transformation partner.",
+    val1_t:"Innovation",val1_d:"We constantly evolve with the latest technologies.",
+    val2_t:"Transparency",val2_d:"Open and honest communication with clients is our core principle.",
+    val3_t:"Quality",val3_d:"In every project, we adhere only to the highest standards.",
+    val4_t:"Team Spirit",val4_d:"We grow together, we achieve success together.",
+    timeline_label:"History",timeline_title:"Key Milestones",
+    tl1_t:"Company Founded",tl1_d:"Frontix was started by 2 founders in Tashkent.",
+    tl2_t:"Team Grew",tl2_d:"5 new specialists joined the team. 20+ projects completed.",
+    tl3_t:"International Market Entry",tl3_d:"Clients in Russia, UAE and Turkey. 50+ projects finished.",
+    tl4_t:"New Office & Expansion",tl4_d:"Modern office opened in Tashkent. Cloud and AI added.",
+    tl5_t:"50+ Project Milestone",tl5_d:"Celebrated the 40th project. AI integration services launched.",
+    serv_label:"Services",serv_h1a:"Our",serv_h1b:"Services",
+    serv_p:"Complete IT solutions for businesses of any size.",
+    sf1_t:"Web Development",sf1_p:"From corporate websites to complex SaaS platforms.",
+    sf1_i1:"Responsive design",sf1_i2:"SEO optimization",sf1_i3:"API integrations",sf1_i4:"Admin panel",sf1_i5:"Performance monitoring",
+    sf2_t:"Mobile Apps",sf2_p:"Single codebase for iOS and Android with Flutter or React Native.",
+    sf2_i1:"App Store publishing",sf2_i2:"Push notifications",sf2_i3:"Payment systems",sf2_i4:"Analytics",sf2_i5:"6 months support",
+    sf3_t:"UI/UX Design",sf3_p:"From user research to final prototype.",
+    sf3_i1:"User research",sf3_i2:"Wireframe & prototype",sf3_i3:"Design system",sf3_i4:"Usability testing",sf3_i5:"Handoff guide",
+    sf4_t:"IT Consulting",sf4_p:"We plan the digital transformation of your business.",
+    sf4_i1:"Business analysis",sf4_i2:"Technology roadmap",sf4_i3:"ROI calculation",sf4_i4:"Team training",sf4_i5:"Expert advice",
+    serv_order:"Order now",serv_includes:"What's included:",
+    process_label:"Process",process_title:"How we work?",
+    ps1_t:"Analysis",ps1_d:"We study project requirements and goals.",
+    ps2_t:"Planning",ps2_d:"We design architecture and sprint plan.",
+    ps3_t:"Design",ps3_d:"We create UI/UX prototypes.",
+    ps4_t:"Development",ps4_d:"Development using Agile methodology.",
+    ps5_t:"Testing",ps5_d:"Every function is tested.",
+    ps6_t:"Delivery",ps6_d:"Deploy and support.",
+    port_label:"Portfolio",port_h1a:"Our",port_h1b:"Work",
+    port_p:"A selection from 50+ successful projects.",
+    pcat1:"E-Commerce",pcat2:"Fintech",pcat3:"EduTech",pcat4:"Logistics",pcat5:"Healthcare",pcat6:"Real Estate",
+    p1_t:"MegaMart Online",p1_d:"Uzbekistan's leading online trading platform.",
+    p2_t:"PayUz Wallet",p2_d:"Mobile payment app. 10,000+ active users.",
+    p3_t:"LearnUz Platform",p3_d:"Online learning platform in the Uzbek language.",
+    p4_t:"CargoTrack System",p4_d:"Real-time cargo tracking system for logistics company.",
+    p5_t:"MedBook App",p5_d:"Medical appointment and online doctor consultation platform.",
+    p6_t:"UzHouse Portal",p6_d:"Real estate sales and rental platform.",
+    team_label:"Team",team_h1:"Team",
+    team_p:"The Frontix team — 10 professionals, each an expert in their field.",
+    founders_label:"Founders",founders_title:"Co-Founders",
+    f1_name:"Komron Xamdamov",f1_role:"CEO & Co-Founder",f1_loc:"Tashkent, Uzbekistan",
+    f1_bio:"2 years of IT experience. FRONTEND.",
+    f2_name:"Ismail Ulugbekov",f2_role:"CTO & Co-Founder",f2_loc:"Tashkent, Uzbekistan",
+    f2_bio:"3 years of IT experience. FRONTEND.",
+    dev_label:"Developers",dev_title:"Developers",
+    d1_name:"Javohir Tashpulatov",d1_role:" Developer",d1_loc:"Tashkent, Uzbekistan",
+    d1_bio:"3 years of frontend and backend experience. ",
+    d2_bio:"Administrator and manager. 3 years of experience.",
+    culture_label:"Culture",culture_title:"Our Values",
+    c1_t:"Fast Growth",c1_d:"Learning a new technology every month is our habit.",
+    c2_t:"Creativity",c2_d:"We don't think in templates, always look for new approaches.",
+    c3_t:"Collaboration",c3_d:"We solve problems not alone, but together.",
+    c4_t:"Work-Life Balance",c4_d:"A healthy work environment is the key to high productivity.",
+    blog_label:"Blog",blog_h1:"IT",blog_h1b:"Articles",
+    blog_p:"Latest news from the tech world and useful articles from our experience.",
+    bc1:"Web Dev",bc2:"Career",bc3:"Mobile",bc4:"DevOps",bc5:"Design",bc6:"AI",
+    b1_t:"React 19 — What's new?",b1_d:"React 19's most important changes: Server Components and new hooks.",
+    b2_t:"What skills are needed in IT in 2025?",b2_d:"AI, Cloud and Cybersecurity — what should a future IT professional know?",
+    b3_t:"Flutter vs React Native: 2025 Comparison",b3_d:"Which to choose? A detailed comparison based on real project experience.",
+    b4_t:"Microservices Architecture with Kubernetes",b4_d:"Best practices for large-scale projects.",
+    b5_t:"UI/UX Design — New Approaches",b5_d:"Modern UI trends and creating beautiful interfaces.",
+    b6_t:"How to integrate AI into a web app?",b6_d:"OpenAI and other AI APIs for your project.",
+    faq_label:"FAQ",faq_h1:"Frequently Asked",faq_h1b:"Questions",
+    faq_p:"Answers to questions our clients ask most.",
+    fq1:"How much does a project cost?",fa1:"Price depends on complexity. Simple sites from $150, complex platforms priced individually.",
+    fq2:"How long does a project take?",fa2:"Simple site 2-4 weeks, medium complexity 1-3 months, large platforms 3-6 months.",
+    fq3:"How is payment made?",fa3:"50% upfront, 50% upon completion. Bank transfer, PayMe, Click accepted.",
+    fq4:"Is there support after project completion?",fa4:"3 months free support. Monthly maintenance contract available afterward.",
+    fq5:"Do you work with foreign clients?",fa5:"Yes! Russia, UAE and Europe. We communicate in English, Russian, Uzbek.",
+    fq6:"Ready CMS or custom development?",fa6:"Both options available. WordPress for simple sites, custom for complex business logic.",
+    price_label:"Pricing",price_h1:"Transparent",price_h1b:"Pricing",
+    price_p:"A suitable package for any budget.",
+    pt1:"Starter",pt2:"Business ⭐",pt3:"Enterprise",pt_from:" from",
+    pd1:"For small businesses and personal sites.",pd2:"For medium business and corporate companies.",pd3:"For large companies and complex platforms.",
+    pf1_1:"5-page responsive site",pf1_2:"Mobile-friendly design",pf1_3:"Basic SEO",pf1_4:"Contact form",pf1_5:"2 weeks support",pf1_6:"Hosting setup",
+    pf2_1:"Custom web application",pf2_2:"Admin panel & CMS",pf2_3:"API integrations",pf2_4:"Payment system",pf2_5:"3 months support",pf2_6:"Performance monitoring",pf2_7:"SSL & security",
+    pf3_1:"Fully custom platforms",pf3_2:"Microservices architecture",pf3_3:"Cloud infrastructure",pf3_4:"Mobile app (iOS + Android)",pf3_5:"12 months support",pf3_6:"Dedicated support manager",pf3_7:"SLA guarantee",
+    pe_price:"Custom Quote",price_order:"Order now",price_consult:"Get Consultation",
+    cont_label:"Contact",cont_h1:"Get in",cont_h1b:"Touch",
+    cont_p:"Have a project idea? Questions or suggestions? We're happy to help.",
+    form_title:"Send a message",form_name:"Your name",form_email:"Email",form_phone:"Phone",
+    form_service:"Service type",form_msg:"Message",form_send:"Send Message →",
+    fso:"Select...",fs1:"Web development",fs2:"Mobile app",fs3:"UI/UX design",fs4:"IT consulting",fs5:"Other",
+    form_ok:"✓ Message sent successfully!",
+    info_title:"Contact Information",
+    ci_addr:"Address",ci_addr_v:"Tashkent, IT Park building, 3rd floor",
+    ci_phone:"Phone",ci_email:"Email",ci_hours:"Working hours",ci_hours_v:"Mon-Fri: 13:00–23:00 · Sat: 10:00–15:00",
+    tg_btn:"Write on Telegram",map_label:"FRONTIX HQ · TASHKENT ",
+    footer_desc:"Uzbekistan's leading IT company. Professional services in web, mobile and cloud solutions.",
+    fc1_title:"Services",fc1_1:"Web development",fc1_2:"Mobile apps",fc1_3:"UI/UX design",fc1_4:"Cloud solutions",fc1_5:"IT consulting",
+    fc2_title:"Company",fc2_1:"About us",fc2_2:"Team",fc2_3:"Portfolio",fc2_4:"Blog",fc2_5:"Pricing",
+    fc3_title:"Contact",fc3_faq:"FAQ",fc3_support:"Technical support",
+    footer_rights:"All rights reserved.",footer_privacy:"Privacy Policy",footer_terms:"Terms of Use",
+  }
+};
+
+let currentLang = 'uz';
+let currentPage = 'home';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang][key] !== undefined) el.textContent = i18n[lang][key];
+  });
+  document.querySelectorAll('.lang-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent === lang.toUpperCase());
+  });
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if(el) { el.classList.add('active'); window.scrollTo(0,0); }
+  document.querySelectorAll('[onclick*="showPage(\'' + page + '\')"]').forEach(a => a.classList.add('active'));
+  currentPage = page;
+}
+
+function toggleMenu() {
+  const m = document.getElementById('mobile-menu');
+  const h = document.getElementById('hamburger');
+  m.classList.toggle('open');
+  h.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+
+function toggleFaq(btn) {
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-icon').textContent = '+'; });
+  if (!wasOpen) { item.classList.add('open'); btn.querySelector('.faq-icon').textContent = '×'; }
+}
+
+function submitForm() {
+  const name = document.getElementById('fname').value;
+  const email = document.getElementById('femail').value;
+  if (!name || !email) return;
+  document.getElementById('form-success').style.display = 'block';
+  setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 4000);
+}
+
+// Splash screen
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('splash').classList.add('hide');
+    setTimeout(() => { document.getElementById('splash').style.display = 'none'; }, 800);
+  }, 2200);
+});
+
+// Init
+setLang('uz');
+</script>
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>
